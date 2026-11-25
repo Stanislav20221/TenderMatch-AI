@@ -444,3 +444,92 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 @media (max-width: 390px) {
   .quality-metrics-grid { grid-template-columns: 1fr; }
 }
+
+.request-action-link { display: inline-flex; width: fit-content; min-height: 32px; align-items: center; justify-content: center; margin-top: 9px; padding: 6px 10px; border: 1px solid #d5e1f2; border-radius: 6px; color: #285cae; background: #f4f8ff; cursor: pointer; font-size: 11px; font-weight: 700; line-height: 1.3; }
+.request-action-link:hover, .request-action-link:focus-visible { border-color: #91afe0; background: #eaf2ff; }
+.result-card > .request-action-link { margin-top: 12px; }
+.catalog-table .request-action-link { margin-top: 8px; font-size: 10px; }
+.catalog-mobile-card .request-action-link { width: 100%; margin-top: 12px; }
+.equipment-request-page { gap: 17px; }
+.request-page-heading { align-items: center; }
+.request-page-heading h1 { max-width: 700px; }
+.request-page-heading p { color: #65778e; font-size: 13px; }
+.request-sku-tag { padding: 8px 11px; border: 1px solid #dce5f0; border-radius: 6px; color: #3b5676; background: #fff; font: 700 12px ui-monospace, SFMono-Regular, Consolas, monospace; }
+.request-layout { display: grid; grid-template-columns: minmax(250px, 310px) minmax(0, 1fr); align-items: start; gap: 18px; }
+.request-controls { display: grid; gap: 9px; padding: 17px; }
+.request-controls h2 { margin: 0 0 4px; color: #304762; font-size: 16px; }
+.request-controls > label { margin-top: 4px; color: #52677f; font-size: 12px; font-weight: 700; }
+.request-controls .form-input { min-width: 0; width: 100%; height: 38px; font-size: 13px; }
+.request-field-error { margin: 0; color: #a34040; font-size: 12px; line-height: 1.4; }
+.request-print-button, .request-back-link { width: 100%; min-height: 38px; justify-content: center; margin-top: 5px; font-size: 13px; text-align: center; }
+.request-back-link { display: inline-flex; align-items: center; }
+.request-controls-note { margin: 3px 0 0; color: #687b91; font-size: 11px; line-height: 1.5; }
+.request-load-state { display: flex; min-height: 170px; align-items: center; justify-content: center; gap: 11px; color: #536a83; font-size: 14px; }
+.request-load-error { display: grid; justify-items: start; gap: 9px; padding: 22px; border-color: #eadede; }
+.request-load-error strong { color: #864d4d; font-size: 16px; }
+.request-load-error p { margin: 0; color: #5e6e82; font-size: 13px; line-height: 1.6; }
+.request-load-error .request-back-link { width: fit-content; padding: 0 13px; }
+.equipment-request-document { display: flex; min-width: 0; min-height: 920px; flex-direction: column; padding: 38px 44px; border: 1px solid #dfe6ee; border-radius: 10px; color: #27384c; background: #fff; box-shadow: var(--shadow); }
+.request-document-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 22px; border-bottom: 2px solid #2d5fae; }
+.request-document-brand { color: #2b5ead; font: 800 14px Manrope, "Segoe UI", sans-serif; letter-spacing: -.02em; }
+.request-document-header h2 { margin: 10px 0 0; color: #1f3045; font-size: clamp(20px, 2vw, 27px); line-height: 1.25; }
+.request-document-date { display: grid; flex: 0 0 auto; gap: 5px; padding-top: 3px; text-align: right; }
+.request-document-date span { color: #67788c; font-size: 11px; }
+.request-document-date strong { color: #344b66; font-size: 13px; font-weight: 700; }
+.request-document-section { margin-top: 23px; }
+.request-document-section h3 { margin: 0 0 11px; color: #354d69; font-size: 14px; letter-spacing: 0; }
+.request-equipment-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; }
+.request-equipment-fields > div { display: grid; grid-template-columns: minmax(110px, .75fr) minmax(0, 1.25fr); gap: 10px; align-items: start; padding: 9px 0; border-bottom: 1px solid #e8edf3; }
+.request-equipment-fields dt { color: #62748a; font-size: 12px; }
+.request-equipment-fields dd { margin: 0; color: #273b54; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.request-monospace { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.request-specification-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.request-specification-table thead { display: table-header-group; }
+.request-specification-table th, .request-specification-table td { padding: 8px 10px; border: 1px solid #dfe6ee; color: #31475f; font-size: 12px; line-height: 1.4; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.request-specification-table thead th { color: #3d5674; background: #f2f6fb; font-weight: 700; }
+.request-specification-table tbody th { width: 44%; background: #fbfcfe; font-weight: 600; }
+.request-no-specifications { margin: 0; padding: 11px 12px; border: 1px dashed #ccd6e1; border-radius: 5px; color: #5b6f86; font-size: 12px; }
+.request-recipient-section { margin-top: 22px; }
+.request-blank-field { display: block; min-height: 18px; border-bottom: 1px solid #738197; }
+.request-signatures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px; margin-top: auto; padding-top: 42px; break-inside: avoid; }
+.request-signatures > div { display: grid; gap: 5px; text-align: center; }
+.request-signature-line { height: 26px; border-bottom: 1px solid #364b63; }
+.request-signatures strong { color: #344b66; font-size: 12px; }
+.request-signatures small { color: #68798d; font-size: 10px; }
+.request-document-footer { margin-top: 23px; padding-top: 10px; border-top: 1px solid #e4eaf1; color: #65758a; font-size: 10px; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .request-layout { grid-template-columns: minmax(230px, 280px) minmax(0, 1fr); gap: 12px; }
+  .equipment-request-document { padding: 27px 25px; }
+  .request-equipment-fields { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .request-page-heading { align-items: flex-start; }
+  .request-layout { grid-template-columns: 1fr; }
+  .request-controls { grid-row: 2; }
+  .equipment-request-document { min-height: 720px; padding: 22px 17px; }
+  .request-document-header { flex-direction: column; gap: 12px; }
+  .request-document-date { text-align: left; }
+  .request-equipment-fields { grid-template-columns: 1fr; }
+  .request-signatures { gap: 18px; padding-top: 32px; }
+}
+
+@page { size: A4 portrait; margin: 15mm; }
+@media print {
+  html, body { min-width: 0 !important; width: auto !important; background: #fff !important; color: #1f3045 !important; }
+  body { margin: 0 !important; font-family: Arial, "Segoe UI", sans-serif !important; font-size: 11pt !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sidebar, .topbar, .mobile-nav, .request-page-heading, .request-controls, .request-load-state, .request-load-error { display: none !important; }
+  .app-frame, .content-frame, .main-content, .equipment-request-page, .request-layout { display: block !important; width: auto !important; max-width: none !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+  .equipment-request-document { display: flex !important; width: auto !important; max-width: none !important; min-height: 255mm !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #1f3045 !important; background: #fff !important; break-inside: auto; }
+  .request-document-header { padding-bottom: 7mm; }
+  .request-document-header h2 { font-size: 19pt !important; }
+  .request-document-section { margin-top: 8mm; break-inside: avoid; }
+  .request-document-section h3 { font-size: 11pt !important; }
+  .request-equipment-fields dt, .request-specification-table th, .request-specification-table td { font-size: 9.5pt !important; }
+  .request-equipment-fields dd { font-size: 10pt !important; }
+  .request-specification-table tr { break-inside: avoid; page-break-inside: avoid; }
+  .request-specification-table thead th { background: #f2f6fb !important; }
+  .request-signatures { margin-top: auto; padding-top: 16mm; }
+  .request-document-footer { margin-top: 8mm; font-size: 8pt !important; }
+  a::after { content: none !important; }
+}

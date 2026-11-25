@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run test:unit",
     "test:api-errors": "node --experimental-strip-types --test scripts/api-errors.test.mjs",
-    "test:unit": "node --experimental-strip-types --test scripts/api-errors.test.mjs scripts/search-parameters.test.mjs scripts/unknown-display.test.mjs scripts/requirement-extraction.test.mjs scripts/quality-report.test.mjs"
+    "test:unit": "node --experimental-strip-types --test scripts/api-errors.test.mjs scripts/search-parameters.test.mjs scripts/unknown-display.test.mjs scripts/requirement-extraction.test.mjs scripts/quality-report.test.mjs scripts/equipment-request.test.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",

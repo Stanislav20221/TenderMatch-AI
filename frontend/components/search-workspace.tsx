@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { apiRequest, describeApiError, getSpecificationValue } from "@/lib/api";
 import { displayUnit } from "@/lib/format";
 import { compatibilityPresentation } from "@/lib/compatibility-presentation";
@@ -186,6 +187,7 @@ function SearchResultCard({ item }: { item: MatchItem }) {
         {unresolved.length > 0 && <span className="check-summary unknown-summary">Неизвестно: {unresolved.join(", ")}</span>}
       </div>
       {item.technical_note && <div className="engineering-note"><strong>Инженерное примечание</strong><span>{item.technical_note}</span></div>}
+      <Link className="request-action-link" href={`/request/${item.equipment.id}`}>Сформировать заявку</Link>
       <div className="specs-strip">
         {specs.map(([label, value]) => <div className="spec-chip" key={label}><span>{label}</span><strong>{value}</strong></div>)}
         {Object.keys(item.equipment.specifications).length > 4 && <button className="text-button" type="button" onClick={() => setExpanded((current) => !current)}>{expanded ? "Свернуть" : "Все параметры"}</button>}
