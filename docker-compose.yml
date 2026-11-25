@@ -1,0 +1,43 @@
+name: tendermatch-ai-infra
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tendermatch}
+      POSTGRES_USER: ${POSTGRES_USER:-tendermatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  test-db:
+    image: pgvector/pgvector:0.8.7-pg17-bookworm
+    profiles: ["integration"]
+    environment:
+      POSTGRES_DB: tendermatch_test
+      POSTGRES_USER: ${POSTGRES_USER:-tendermatch}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:55434:5432"
+    volumes:
+      - test_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    name: tendermatch_ai_infra_pgdata
+  test_pgdata:
+    name: tendermatch_ai_infra_test_pgdata

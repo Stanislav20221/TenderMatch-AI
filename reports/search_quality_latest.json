@@ -1,0 +1,1466 @@
+{
+  "status": "evaluated",
+  "generated_at": "2026-11-25T13:53:44.824416+00:00",
+  "reference_label_notice": "Синтетическая эталонная разметка предварительная и требует экспертной проверки; она независима от выдачи поискового алгоритма.",
+  "embedding": {
+    "model": "text-embedding-3-small",
+    "dimensions": 1536,
+    "query_vector_count": 20,
+    "api_request_count": 1,
+    "exact_hnsw_use_identical_query_vectors": true
+  },
+  "dataset_sha256": "5169bdff8bcb9a9f53fbc2d3ea3f9f339d078ab43d8c327f3d48d358cfa6707c",
+  "catalog": {
+    "item_count": 80,
+    "current_model_embedding_count": 80,
+    "embedding_model": "text-embedding-3-small",
+    "embedding_dimensions": 1536,
+    "embedding_dimension_mismatch_skus": [],
+    "snapshot_sha256": "5be56121d9edb2a4ab79970ff132a963732e2dc7313ea58b602fec20c6afd060"
+  },
+  "query_count": 20,
+  "positive_query_count": 20,
+  "empty_reference_query_count": 0,
+  "mean_metrics": {
+    "hnsw_exact_overlap@5": 1.0,
+    "exact_technical_top5_fill": 1.0,
+    "hnsw_technical_top5_fill": 1.0,
+    "exact_embedding_coverage": 1.0,
+    "hnsw_embedding_coverage": 1.0,
+    "exact_recall@1": 0.8166666666666667,
+    "exact_recall@3": 1.0,
+    "exact_recall@5": 1.0,
+    "hnsw_recall@1": 0.8166666666666667,
+    "hnsw_recall@3": 1.0,
+    "hnsw_recall@5": 1.0,
+    "exact_mrr": 1.0,
+    "hnsw_mrr": 1.0,
+    "exact_empty_result_accuracy": null,
+    "hnsw_empty_result_accuracy": null
+  },
+  "metric_definitions": {
+    "recall": "macro average over queries with at least one reference SKU; empty-reference queries are excluded",
+    "mrr": "macro average reciprocal rank over queries with at least one reference SKU; empty-reference queries are excluded",
+    "empty_result_accuracy": "fraction of empty-reference queries for which both confirmed and unknown result lists were empty; null if there are no such queries",
+    "hnsw_exact_overlap@5": "intersection of HNSW Top-5 and exact Top-5 divided by exact Top-5 size; both empty lists score 1, one empty list scores 0",
+    "technical_top5_fill": "returned confirmed results / min(5, technically eligible catalog rows)"
+  },
+  "per_query": [
+    {
+      "query_id": "TMQ-001",
+      "query": "Центробежный насос: расход от 20 м3/ч, напор от 30 м, питание 230 В.",
+      "category": "pump",
+      "equipment_type": "centrifugal",
+      "requirements": {
+        "flow": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "gte",
+          "value": 20.0,
+          "upper_value": null
+        },
+        "head": {
+          "type": "number",
+          "unit": "m",
+          "operator": "gte",
+          "value": 30.0,
+          "upper_value": null
+        },
+        "voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 230.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Обе центробежные позиции проходят ограничения Q, H и напряжения по своим раздельным паспортным полям. Рабочая точка не подтверждена: Q-H кривой нет.",
+      "reference_skus": [
+        "TM-PMP-009",
+        "TM-PMP-013"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-PMP-009",
+          "TM-PMP-013"
+        ],
+        "hnsw": [
+          "TM-PMP-009",
+          "TM-PMP-013"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "d99f30365017618feaa2209f7d055395f250e658d5c66092420d5d0afb208207",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-002",
+      "query": "Погружной насос с расходом не менее 28 м3/ч и напором не менее 40 м при 230 В.",
+      "category": "pump",
+      "equipment_type": "submersible",
+      "requirements": {
+        "flow": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "gte",
+          "value": 28.0,
+          "upper_value": null
+        },
+        "head": {
+          "type": "number",
+          "unit": "m",
+          "operator": "gte",
+          "value": 40.0,
+          "upper_value": null
+        },
+        "voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 230.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Только TM-PMP-014 одновременно проходит категорию, тип, Q, H и напряжение. Q-H рабочая точка не подтверждается.",
+      "reference_skus": [
+        "TM-PMP-014"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-PMP-014"
+        ],
+        "hnsw": [
+          "TM-PMP-014"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "a8335f982c44e26968b0c09fb732f3335320579f015d997a77a40a14e8bb16ec",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-003",
+      "query": "Дренажный насос: Q от 23 до 31 м3/ч, H минимум 35 м, 400 В.",
+      "category": "pump",
+      "equipment_type": "drainage",
+      "requirements": {
+        "flow": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "between",
+          "value": 23.0,
+          "upper_value": 31.0
+        },
+        "head": {
+          "type": "number",
+          "unit": "m",
+          "operator": "gte",
+          "value": 35.0,
+          "upper_value": null
+        },
+        "voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 400.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-PMP-011 — единственный дренажный насос в каталоге, проходящий заданные независимые пределы. Рабочая точка не проверена по кривой.",
+      "reference_skus": [
+        "TM-PMP-011"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-PMP-011"
+        ],
+        "hnsw": [
+          "TM-PMP-011"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "67a26cfed62a8ec4d71575beb02779c99a5cbc642dbe83c41eb56f62e43a76bd",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-004",
+      "query": "Насос повышения давления, Q не выше 20 м3/ч, H от 25 м, питание 230 В.",
+      "category": "pump",
+      "equipment_type": "booster",
+      "requirements": {
+        "flow": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "lte",
+          "value": 20.0,
+          "upper_value": null
+        },
+        "head": {
+          "type": "number",
+          "unit": "m",
+          "operator": "gte",
+          "value": 25.0,
+          "upper_value": null
+        },
+        "voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 230.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-PMP-008 проходит все независимые Q/H/напряжение ограничения среди booster-позиций. Q-H кривая отсутствует.",
+      "reference_skus": [
+        "TM-PMP-008"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-PMP-008"
+        ],
+        "hnsw": [
+          "TM-PMP-008"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "cd10585373c6d8fefb4d3f60e36190f852c94159d2637398e81be7a47602880f",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-005",
+      "query": "Задвижка DN100, класс давления от 10 бар, корпус из бронзы.",
+      "category": "valve",
+      "equipment_type": "gate",
+      "requirements": {
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "eq",
+          "value": 100.0,
+          "upper_value": null
+        },
+        "pressure_class": {
+          "type": "number",
+          "unit": "bar",
+          "operator": "gte",
+          "value": 10.0,
+          "upper_value": null
+        },
+        "body_material": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "bronze",
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-VLV-009 имеет gate design, DN100, 10 bar и бронзовый корпус.",
+      "reference_skus": [
+        "TM-VLV-009"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-VLV-009"
+        ],
+        "hnsw": [
+          "TM-VLV-009"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "3bdb9dd73ab6e57df545497973bb971b1b048929f1bbfcfa24b2723e4397b75c",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-006",
+      "query": "Резьбовой шаровой кран DN40 на давление не ниже 16 бар.",
+      "category": "valve",
+      "equipment_type": "ball",
+      "requirements": {
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "eq",
+          "value": 40.0,
+          "upper_value": null
+        },
+        "pressure_class": {
+          "type": "number",
+          "unit": "bar",
+          "operator": "gte",
+          "value": 16.0,
+          "upper_value": null
+        },
+        "connection": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "threaded",
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-VLV-002 соответствует типу, DN, давлению и резьбовому присоединению.",
+      "reference_skus": [
+        "TM-VLV-002"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-VLV-002"
+        ],
+        "hnsw": [
+          "TM-VLV-002"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "0fb1f92d0478e8f8125340e168ebded3fa26167c5a23ce02eb43f4f361329004",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-007",
+      "query": "Дисковый затвор DN от 80 мм, корпус из ковкого чугуна, давление от 10 бар.",
+      "category": "valve",
+      "equipment_type": "butterfly",
+      "requirements": {
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "gte",
+          "value": 80.0,
+          "upper_value": null
+        },
+        "pressure_class": {
+          "type": "number",
+          "unit": "bar",
+          "operator": "gte",
+          "value": 10.0,
+          "upper_value": null
+        },
+        "body_material": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "ductile iron",
+          "upper_value": null
+        }
+      },
+      "rationale": "Среди butterfly-затворов только TM-VLV-007 сочетает DN100, 16 бар и ductile iron.",
+      "reference_skus": [
+        "TM-VLV-007"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-VLV-007"
+        ],
+        "hnsw": [
+          "TM-VLV-007"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "2129803202fe9908ac81c1201401c366592d8ff6582310e1aba7c17d39ce4abb",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-008",
+      "query": "Обратный клапан DN не более 50 мм с классом давления от 10 бар.",
+      "category": "valve",
+      "equipment_type": "check",
+      "requirements": {
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "lte",
+          "value": 50.0,
+          "upper_value": null
+        },
+        "pressure_class": {
+          "type": "number",
+          "unit": "bar",
+          "operator": "gte",
+          "value": 10.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Все три SKU типа check проходят порог DN и давления; остальные check-позиции имеют DN100.",
+      "reference_skus": [
+        "TM-VLV-004",
+        "TM-VLV-008",
+        "TM-VLV-016"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-VLV-016",
+          "TM-VLV-004",
+          "TM-VLV-008"
+        ],
+        "hnsw": [
+          "TM-VLV-016",
+          "TM-VLV-004",
+          "TM-VLV-008"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 3,
+      "hnsw_eligible_count": 3,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "373a5d0b2231ca44f73a4a0197cedc3d1142806016d9c03975a4e2201346721b",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.3333333333333333,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.3333333333333333,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-009",
+      "query": "Электромагнитный расходомер от 28 м3/ч, точность не хуже 1%, Modbus RTU.",
+      "category": "flow_meter",
+      "equipment_type": "electromagnetic",
+      "requirements": {
+        "measuring_range": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "gte",
+          "value": 28.0,
+          "upper_value": null
+        },
+        "accuracy": {
+          "type": "number",
+          "unit": "%",
+          "operator": "lte",
+          "value": 1.0,
+          "upper_value": null
+        },
+        "output_signal": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "Modbus RTU",
+          "upper_value": null
+        }
+      },
+      "rationale": "Обе electromagnetic позиции проходят диапазон, точность и цифровой выход; более ранние модели не проходят диапазон или сигнал.",
+      "reference_skus": [
+        "TM-FLM-009",
+        "TM-FLM-013"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-FLM-009",
+          "TM-FLM-013"
+        ],
+        "hnsw": [
+          "TM-FLM-009",
+          "TM-FLM-013"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "23ff6d39507073156029292c09da23b6874a0b998fa0b874f87d17e81cf24bae",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-010",
+      "query": "Ультразвуковой расходомер от 30 м3/ч, DN до 100 мм, точность до 1%.",
+      "category": "flow_meter",
+      "equipment_type": "ultrasonic",
+      "requirements": {
+        "measuring_range": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "gte",
+          "value": 30.0,
+          "upper_value": null
+        },
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "lte",
+          "value": 100.0,
+          "upper_value": null
+        },
+        "accuracy": {
+          "type": "number",
+          "unit": "%",
+          "operator": "lte",
+          "value": 1.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-FLM-010 и TM-FLM-014 проходят заданные диапазон, DN и точность; другие ultrasonic-позиции не проходят расход.",
+      "reference_skus": [
+        "TM-FLM-010",
+        "TM-FLM-014"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-FLM-014",
+          "TM-FLM-010"
+        ],
+        "hnsw": [
+          "TM-FLM-014",
+          "TM-FLM-010"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "0bfdac675fdaeab8f3426a7d9111bccf04a62aa03816275fd5abbd7d634d930f",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-011",
+      "query": "Вихревой расходомер для сточных вод с точностью 1% или лучше.",
+      "category": "flow_meter",
+      "equipment_type": "vortex",
+      "requirements": {
+        "medium": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "wastewater",
+          "upper_value": null
+        },
+        "accuracy": {
+          "type": "number",
+          "unit": "%",
+          "operator": "lte",
+          "value": 1.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Только TM-FLM-007 одновременно предназначен для wastewater и имеет точность 0.5%.",
+      "reference_skus": [
+        "TM-FLM-007"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-FLM-007"
+        ],
+        "hnsw": [
+          "TM-FLM-007"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "3c82badfe99c186e76fc5108ba18db9bb68954824d20cb68b0aab9e92ced9342",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-012",
+      "query": "Турбинный расходомер от 40 м3/ч, DN от 80 мм для сточных вод.",
+      "category": "flow_meter",
+      "equipment_type": "turbine",
+      "requirements": {
+        "measuring_range": {
+          "type": "number",
+          "unit": "m3/h",
+          "operator": "gte",
+          "value": 40.0,
+          "upper_value": null
+        },
+        "nominal_diameter": {
+          "type": "integer",
+          "unit": "mm",
+          "operator": "gte",
+          "value": 80.0,
+          "upper_value": null
+        },
+        "medium": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "wastewater",
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-FLM-016 — единственная turbine-позиция, которая проходит расход, DN и среду.",
+      "reference_skus": [
+        "TM-FLM-016"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-FLM-016"
+        ],
+        "hnsw": [
+          "TM-FLM-016"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "6cb9b1f9c959fd0c60ec924915843eb018ec7ebe42f48a11c85102ddaec6282b",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-013",
+      "query": "Датчик давления с верхним пределом измерения не менее 10 бар, питание 230 В.",
+      "category": "sensor",
+      "equipment_type": "pressure",
+      "requirements": {
+        "range_max": {
+          "type": "number",
+          "unit": "bar",
+          "operator": "gte",
+          "value": 10.0,
+          "upper_value": null
+        },
+        "supply_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 230.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Эти датчики давления покрывают минимум 10 бар и питаются от 230 В.",
+      "reference_skus": [
+        "TM-SNS-009",
+        "TM-SNS-013"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-SNS-009",
+          "TM-SNS-013"
+        ],
+        "hnsw": [
+          "TM-SNS-009",
+          "TM-SNS-013"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "bbca9154411a2519607608b2961da06b61cd7c4a25a428210d19702c7c372c04",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-014",
+      "query": "Датчик уровня воды с верхним пределом измерения не менее 8 м, питание 24 В, выход 4–20 мА.",
+      "category": "sensor",
+      "equipment_type": "level",
+      "requirements": {
+        "range_max": {
+          "type": "number",
+          "unit": "m",
+          "operator": "gte",
+          "value": 8.0,
+          "upper_value": null
+        },
+        "supply_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 24.0,
+          "upper_value": null
+        },
+        "output_signal": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "4-20 mA",
+          "upper_value": null
+        }
+      },
+      "rationale": "Только TM-SNS-002 проходит диапазон уровня, питание и выходной сигнал.",
+      "reference_skus": [
+        "TM-SNS-002"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-SNS-002"
+        ],
+        "hnsw": [
+          "TM-SNS-002"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "9ae3c0c3f678682e41572f5ec4ddbe063b4c666aafe7541ff034ba2fd11acf88",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-015",
+      "query": "Термодатчик с верхним пределом не ниже 100 °C и питанием до 24 В.",
+      "category": "sensor",
+      "equipment_type": "temperature",
+      "requirements": {
+        "range_max": {
+          "type": "number",
+          "unit": "°C",
+          "operator": "gte",
+          "value": 100.0,
+          "upper_value": null
+        },
+        "supply_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "lte",
+          "value": 24.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Обе позиции имеют верхний предел 120 °C и питание 12 В; прочие термодатчики не проходят питание или диапазон.",
+      "reference_skus": [
+        "TM-SNS-003",
+        "TM-SNS-007"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-SNS-007",
+          "TM-SNS-003"
+        ],
+        "hnsw": [
+          "TM-SNS-007",
+          "TM-SNS-003"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "af30266dcd45c4e72383a2d8e5d14ba3469c3557a1e51c570dbb0449a897a56d",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-016",
+      "query": "Датчик влажности с верхним пределом измерения не менее 90%, питание 24 В, токовый выход 4–20 мА.",
+      "category": "sensor",
+      "equipment_type": "moisture",
+      "requirements": {
+        "range_max": {
+          "type": "number",
+          "unit": "%",
+          "operator": "gte",
+          "value": 90.0,
+          "upper_value": null
+        },
+        "supply_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 24.0,
+          "upper_value": null
+        },
+        "output_signal": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "4-20 mA",
+          "upper_value": null
+        }
+      },
+      "rationale": "Только TM-SNS-012 сочетает полный диапазон влажности, 24 В и сигнал 4-20 mA.",
+      "reference_skus": [
+        "TM-SNS-012"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-SNS-012"
+        ],
+        "hnsw": [
+          "TM-SNS-012"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "cfcbd473300038f66da1b8452fb2e7854459fb4e316e58052b6d8f796553ba26",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-017",
+      "query": "Шкаф управления насосами 400 В, ток от 25 А, не менее трёх двигателей.",
+      "category": "control_cabinet",
+      "equipment_type": "pump_control",
+      "requirements": {
+        "rated_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 400.0,
+          "upper_value": null
+        },
+        "rated_current": {
+          "type": "number",
+          "unit": "A",
+          "operator": "gte",
+          "value": 25.0,
+          "upper_value": null
+        },
+        "motor_count": {
+          "type": "integer",
+          "unit": "units",
+          "operator": "gte",
+          "value": 3.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-CAB-013 имеет 400 В, 25 А и рассчитан на три двигателя; остальные pump_control позиции не проходят ток или напряжение.",
+      "reference_skus": [
+        "TM-CAB-013"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-CAB-013"
+        ],
+        "hnsw": [
+          "TM-CAB-013"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "99953556eb9c77de9817f79a2bfdbc1898d230ba6eee7caec3d4af5cb9fc7241",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-018",
+      "query": "Шкаф управления повышением давления 230 В, от 20 А, на один двигатель.",
+      "category": "control_cabinet",
+      "equipment_type": "booster_control",
+      "requirements": {
+        "rated_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 230.0,
+          "upper_value": null
+        },
+        "rated_current": {
+          "type": "number",
+          "unit": "A",
+          "operator": "gte",
+          "value": 20.0,
+          "upper_value": null
+        },
+        "motor_count": {
+          "type": "integer",
+          "unit": "units",
+          "operator": "eq",
+          "value": 1.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "Обе booster_control позиции имеют 230 В, 25 А и один двигатель.",
+      "reference_skus": [
+        "TM-CAB-010",
+        "TM-CAB-014"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-CAB-010",
+          "TM-CAB-014"
+        ],
+        "hnsw": [
+          "TM-CAB-010",
+          "TM-CAB-014"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 2,
+      "hnsw_eligible_count": 2,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "901aaa5cbc68ab8b89e10b897cb66f41b733380e9af390d7a98d5bfdd4a8c5ea",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 0.5,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 0.5,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-019",
+      "query": "Шкаф автоматики канализационной насосной станции, 400 В, 40 А и четыре двигателя.",
+      "category": "control_cabinet",
+      "equipment_type": "lift_station",
+      "requirements": {
+        "rated_voltage": {
+          "type": "number",
+          "unit": "V",
+          "operator": "eq",
+          "value": 400.0,
+          "upper_value": null
+        },
+        "rated_current": {
+          "type": "number",
+          "unit": "A",
+          "operator": "gte",
+          "value": 40.0,
+          "upper_value": null
+        },
+        "motor_count": {
+          "type": "integer",
+          "unit": "units",
+          "operator": "eq",
+          "value": 4.0,
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-CAB-003 — единственный lift_station шкаф, проходящий все три числовых требования.",
+      "reference_skus": [
+        "TM-CAB-003"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-CAB-003"
+        ],
+        "hnsw": [
+          "TM-CAB-003"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "bec6f4c5f67935b48d4609527ab5ed4317c950cf6448715d1915dfae652c12e7",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    },
+    {
+      "query_id": "TMQ-020",
+      "query": "Шкаф телеметрии от 40 А, степень защиты IP65, ручной режим управления.",
+      "category": "control_cabinet",
+      "equipment_type": "telemetry",
+      "requirements": {
+        "rated_current": {
+          "type": "number",
+          "unit": "A",
+          "operator": "gte",
+          "value": 40.0,
+          "upper_value": null
+        },
+        "protection_rating": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "IP65",
+          "upper_value": null
+        },
+        "control_mode": {
+          "type": "text",
+          "unit": null,
+          "operator": "eq",
+          "value": "manual",
+          "upper_value": null
+        }
+      },
+      "rationale": "TM-CAB-004 — единственная telemetry-позиция с 40 А, IP65 и manual mode.",
+      "reference_skus": [
+        "TM-CAB-004"
+      ],
+      "found_skus": {
+        "exact": [
+          "TM-CAB-004"
+        ],
+        "hnsw": [
+          "TM-CAB-004"
+        ]
+      },
+      "unknown_found_skus": {
+        "exact": [],
+        "hnsw": []
+      },
+      "exact_eligible_count": 1,
+      "hnsw_eligible_count": 1,
+      "exact_unknown_candidate_count": 0,
+      "hnsw_unknown_candidate_count": 0,
+      "query_embedding_sha256": "799c9671beb80fed96ab4b2e83dcea8c3dbd0f1da6d4bede6e650c54d9fbbdd5",
+      "exact_hnsw_query_embedding_identical": true,
+      "hnsw_only_skus": [],
+      "exact_only_skus": [],
+      "metrics": {
+        "exact_recall@1": 1.0,
+        "exact_recall@3": 1.0,
+        "exact_recall@5": 1.0,
+        "hnsw_recall@1": 1.0,
+        "hnsw_recall@3": 1.0,
+        "hnsw_recall@5": 1.0,
+        "exact_mrr": 1.0,
+        "hnsw_mrr": 1.0,
+        "hnsw_exact_overlap@5": 1.0,
+        "exact_empty_result_correct": null,
+        "hnsw_empty_result_correct": null,
+        "exact_technical_top5_fill": 1.0,
+        "hnsw_technical_top5_fill": 1.0,
+        "exact_embedding_coverage": 1.0,
+        "hnsw_embedding_coverage": 1.0
+      },
+      "errors_and_causes": []
+    }
+  ]
+}

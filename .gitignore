@@ -1,0 +1,44 @@
+# Local credentials and environment files; commit only the explicit templates.
+.env
+.env.*
+!.env.example
+frontend/.env.*
+!frontend/.env.example
+.envrc
+
+# Python environments, caches and build artifacts.
+.venv/
+venv/
+**/.venv/
+**/venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node/Next.js dependencies and generated files.
+**/node_modules/
+**/.next/
+frontend/out/
+frontend/coverage/
+*.tsbuildinfo
+
+# Editor state, local logs and backup files.
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.tmp
+*.bak
+
+# Private keys and certificate bundles.
+*.pem
+*.key
+*.p12
+*.pfx

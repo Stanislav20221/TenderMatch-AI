@@ -1,0 +1,2882 @@
+[
+  {
+    "sku": "TM-PMP-001",
+    "category": "pump",
+    "equipment_type": "centrifugal",
+    "model_name": "TM-PMP-MODEL-001",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: centrifugal. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 6.7,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 12.3,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-002",
+    "category": "pump",
+    "equipment_type": "submersible",
+    "model_name": "TM-PMP-MODEL-002",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: submersible. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 8.4,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 14.6,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-003",
+    "category": "pump",
+    "equipment_type": "drainage",
+    "model_name": "TM-PMP-MODEL-003",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: drainage. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 10.1,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 16.9,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 400,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "drainage",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-004",
+    "category": "pump",
+    "equipment_type": "booster",
+    "model_name": "TM-PMP-MODEL-004",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: booster. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 11.8,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 19.2,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-005",
+    "category": "pump",
+    "equipment_type": "centrifugal",
+    "model_name": "TM-PMP-MODEL-005",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: centrifugal. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 13.5,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 21.5,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 400,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-006",
+    "category": "pump",
+    "equipment_type": "submersible",
+    "model_name": "TM-PMP-MODEL-006",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: submersible. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 15.2,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 23.8,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-007",
+    "category": "pump",
+    "equipment_type": "drainage",
+    "model_name": "TM-PMP-MODEL-007",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: drainage. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 16.9,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 26.1,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "drainage",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-008",
+    "category": "pump",
+    "equipment_type": "booster",
+    "model_name": "TM-PMP-MODEL-008",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: booster. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 18.6,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 28.4,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-009",
+    "category": "pump",
+    "equipment_type": "centrifugal",
+    "model_name": "TM-PMP-MODEL-009",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: centrifugal. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 20.3,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 30.7,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-010",
+    "category": "pump",
+    "equipment_type": "submersible",
+    "model_name": "TM-PMP-MODEL-010",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: submersible. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 22.0,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 33.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-011",
+    "category": "pump",
+    "equipment_type": "drainage",
+    "model_name": "TM-PMP-MODEL-011",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: drainage. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 23.7,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 35.3,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 400,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "drainage",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-012",
+    "category": "pump",
+    "equipment_type": "booster",
+    "model_name": "TM-PMP-MODEL-012",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: booster. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 25.4,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 37.6,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-013",
+    "category": "pump",
+    "equipment_type": "centrifugal",
+    "model_name": "TM-PMP-MODEL-013",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: centrifugal. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 27.1,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 39.9,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-014",
+    "category": "pump",
+    "equipment_type": "submersible",
+    "model_name": "TM-PMP-MODEL-014",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: submersible. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 28.8,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 42.2,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "circulation",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-015",
+    "category": "pump",
+    "equipment_type": "drainage",
+    "model_name": "TM-PMP-MODEL-015",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: drainage. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 30.5,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 44.5,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 230,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-PMP-016",
+    "category": "pump",
+    "equipment_type": "booster",
+    "model_name": "TM-PMP-MODEL-016",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция pump: booster. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "flow": {
+        "value": 32.2,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "head": {
+        "value": 46.8,
+        "type": "number",
+        "unit": "m"
+      },
+      "voltage": {
+        "value": 400,
+        "type": "number",
+        "unit": "V"
+      },
+      "purpose": {
+        "value": "water supply",
+        "type": "text",
+        "unit": null
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-001",
+    "category": "valve",
+    "equipment_type": "gate",
+    "model_name": "TM-VLV-MODEL-001",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: gate. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "stainless steel",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "gate",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-002",
+    "category": "valve",
+    "equipment_type": "ball",
+    "model_name": "TM-VLV-MODEL-002",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: ball. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 40,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "ball",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "threaded",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-003",
+    "category": "valve",
+    "equipment_type": "butterfly",
+    "model_name": "TM-VLV-MODEL-003",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: butterfly. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "stainless steel",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "butterfly",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-004",
+    "category": "valve",
+    "equipment_type": "check",
+    "model_name": "TM-VLV-MODEL-004",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: check. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 25,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "check",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-005",
+    "category": "valve",
+    "equipment_type": "gate",
+    "model_name": "TM-VLV-MODEL-005",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: gate. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 25,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "gate",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "flanged",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-006",
+    "category": "valve",
+    "equipment_type": "ball",
+    "model_name": "TM-VLV-MODEL-006",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: ball. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 50,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "ball",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-007",
+    "category": "valve",
+    "equipment_type": "butterfly",
+    "model_name": "TM-VLV-MODEL-007",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: butterfly. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "ductile iron",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "butterfly",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "threaded",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-008",
+    "category": "valve",
+    "equipment_type": "check",
+    "model_name": "TM-VLV-MODEL-008",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: check. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 50,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "stainless steel",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "check",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "flanged",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-009",
+    "category": "valve",
+    "equipment_type": "gate",
+    "model_name": "TM-VLV-MODEL-009",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: gate. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "gate",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "threaded",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-010",
+    "category": "valve",
+    "equipment_type": "ball",
+    "model_name": "TM-VLV-MODEL-010",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: ball. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "ball",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-011",
+    "category": "valve",
+    "equipment_type": "butterfly",
+    "model_name": "TM-VLV-MODEL-011",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: butterfly. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 40,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 6.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "stainless steel",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "butterfly",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-012",
+    "category": "valve",
+    "equipment_type": "check",
+    "model_name": "TM-VLV-MODEL-012",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: check. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "check",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "threaded",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-013",
+    "category": "valve",
+    "equipment_type": "gate",
+    "model_name": "TM-VLV-MODEL-013",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: gate. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 200,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "gate",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "flanged",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-014",
+    "category": "valve",
+    "equipment_type": "ball",
+    "model_name": "TM-VLV-MODEL-014",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: ball. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 50,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 6.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "bronze",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "ball",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-015",
+    "category": "valve",
+    "equipment_type": "butterfly",
+    "model_name": "TM-VLV-MODEL-015",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: butterfly. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 6.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "ductile iron",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "butterfly",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "flanged",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-VLV-016",
+    "category": "valve",
+    "equipment_type": "check",
+    "model_name": "TM-VLV-MODEL-016",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция valve: check. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "nominal_diameter": {
+        "value": 40,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "pressure_class": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "body_material": {
+        "value": "ductile iron",
+        "type": "text",
+        "unit": null
+      },
+      "valve_design": {
+        "value": "check",
+        "type": "text",
+        "unit": null
+      },
+      "connection": {
+        "value": "grooved",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-001",
+    "category": "flow_meter",
+    "equipment_type": "electromagnetic",
+    "model_name": "TM-FLM-MODEL-001",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: electromagnetic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 12.1,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "pulse",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-002",
+    "category": "flow_meter",
+    "equipment_type": "ultrasonic",
+    "model_name": "TM-FLM-MODEL-002",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: ultrasonic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 14.2,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 0.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-003",
+    "category": "flow_meter",
+    "equipment_type": "vortex",
+    "model_name": "TM-FLM-MODEL-003",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: vortex. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 16.3,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 0.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-004",
+    "category": "flow_meter",
+    "equipment_type": "turbine",
+    "model_name": "TM-FLM-MODEL-004",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: turbine. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 18.4,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 200,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-005",
+    "category": "flow_meter",
+    "equipment_type": "electromagnetic",
+    "model_name": "TM-FLM-MODEL-005",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: electromagnetic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 20.5,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 50,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-006",
+    "category": "flow_meter",
+    "equipment_type": "ultrasonic",
+    "model_name": "TM-FLM-MODEL-006",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: ultrasonic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 22.6,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 150,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-007",
+    "category": "flow_meter",
+    "equipment_type": "vortex",
+    "model_name": "TM-FLM-MODEL-007",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: vortex. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 24.7,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 50,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 0.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-008",
+    "category": "flow_meter",
+    "equipment_type": "turbine",
+    "model_name": "TM-FLM-MODEL-008",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: turbine. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 26.8,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-009",
+    "category": "flow_meter",
+    "equipment_type": "electromagnetic",
+    "model_name": "TM-FLM-MODEL-009",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: electromagnetic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 28.9,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 0.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "clean water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-010",
+    "category": "flow_meter",
+    "equipment_type": "ultrasonic",
+    "model_name": "TM-FLM-MODEL-010",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: ultrasonic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 31.0,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-011",
+    "category": "flow_meter",
+    "equipment_type": "vortex",
+    "model_name": "TM-FLM-MODEL-011",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: vortex. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 33.1,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 150,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-012",
+    "category": "flow_meter",
+    "equipment_type": "turbine",
+    "model_name": "TM-FLM-MODEL-012",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: turbine. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 35.2,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 25,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-013",
+    "category": "flow_meter",
+    "equipment_type": "electromagnetic",
+    "model_name": "TM-FLM-MODEL-013",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: electromagnetic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 37.3,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 100,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-014",
+    "category": "flow_meter",
+    "equipment_type": "ultrasonic",
+    "model_name": "TM-FLM-MODEL-014",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: ultrasonic. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 39.4,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-015",
+    "category": "flow_meter",
+    "equipment_type": "vortex",
+    "model_name": "TM-FLM-MODEL-015",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: vortex. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 41.5,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 40,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "process water",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-FLM-016",
+    "category": "flow_meter",
+    "equipment_type": "turbine",
+    "model_name": "TM-FLM-MODEL-016",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция flow_meter: turbine. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measuring_range": {
+        "value": 43.6,
+        "type": "number",
+        "unit": "m3/h"
+      },
+      "nominal_diameter": {
+        "value": 80,
+        "type": "integer",
+        "unit": "mm"
+      },
+      "accuracy": {
+        "value": 1.5,
+        "type": "number",
+        "unit": "%"
+      },
+      "medium": {
+        "value": "wastewater",
+        "type": "text",
+        "unit": null
+      },
+      "output_signal": {
+        "value": "Modbus RTU",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-001",
+    "category": "sensor",
+    "equipment_type": "pressure",
+    "model_name": "TM-SNS-MODEL-001",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: pressure. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "pressure",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "range_max": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "supply_voltage": {
+        "value": 12.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-002",
+    "category": "sensor",
+    "equipment_type": "level",
+    "model_name": "TM-SNS-MODEL-002",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: level. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "water level",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "range_max": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "supply_voltage": {
+        "value": 24.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-003",
+    "category": "sensor",
+    "equipment_type": "temperature",
+    "model_name": "TM-SNS-MODEL-003",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: temperature. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "temperature",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": -20.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "range_max": {
+        "value": 120.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "supply_voltage": {
+        "value": 12.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-004",
+    "category": "sensor",
+    "equipment_type": "moisture",
+    "model_name": "TM-SNS-MODEL-004",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: moisture. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "moisture",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "range_max": {
+        "value": 100.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "supply_voltage": {
+        "value": 24.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "0-10 V",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-005",
+    "category": "sensor",
+    "equipment_type": "pressure",
+    "model_name": "TM-SNS-MODEL-005",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: pressure. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "pressure",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "range_max": {
+        "value": 6.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "supply_voltage": {
+        "value": 12.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-006",
+    "category": "sensor",
+    "equipment_type": "level",
+    "model_name": "TM-SNS-MODEL-006",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: level. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "water level",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "range_max": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "0-10 V",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-007",
+    "category": "sensor",
+    "equipment_type": "temperature",
+    "model_name": "TM-SNS-MODEL-007",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: temperature. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "temperature",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": -20.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "range_max": {
+        "value": 120.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "supply_voltage": {
+        "value": 12.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-008",
+    "category": "sensor",
+    "equipment_type": "moisture",
+    "model_name": "TM-SNS-MODEL-008",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: moisture. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "moisture",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "range_max": {
+        "value": 100.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "supply_voltage": {
+        "value": 24.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-009",
+    "category": "sensor",
+    "equipment_type": "pressure",
+    "model_name": "TM-SNS-MODEL-009",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: pressure. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "pressure",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "range_max": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-010",
+    "category": "sensor",
+    "equipment_type": "level",
+    "model_name": "TM-SNS-MODEL-010",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: level. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "water level",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "range_max": {
+        "value": 10.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-011",
+    "category": "sensor",
+    "equipment_type": "temperature",
+    "model_name": "TM-SNS-MODEL-011",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: temperature. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "temperature",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": -20.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "range_max": {
+        "value": 120.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-012",
+    "category": "sensor",
+    "equipment_type": "moisture",
+    "model_name": "TM-SNS-MODEL-012",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: moisture. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "moisture",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "range_max": {
+        "value": 100.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "supply_voltage": {
+        "value": 24.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "4-20 mA",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-013",
+    "category": "sensor",
+    "equipment_type": "pressure",
+    "model_name": "TM-SNS-MODEL-013",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: pressure. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "pressure",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "range_max": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "bar"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "0-10 V",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-014",
+    "category": "sensor",
+    "equipment_type": "level",
+    "model_name": "TM-SNS-MODEL-014",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: level. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "water level",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "range_max": {
+        "value": 4.0,
+        "type": "number",
+        "unit": "m"
+      },
+      "supply_voltage": {
+        "value": 12.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "0-10 V",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP67",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-015",
+    "category": "sensor",
+    "equipment_type": "temperature",
+    "model_name": "TM-SNS-MODEL-015",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: temperature. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "temperature",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": -20.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "range_max": {
+        "value": 80.0,
+        "type": "number",
+        "unit": "°C"
+      },
+      "supply_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "dry contact",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-SNS-016",
+    "category": "sensor",
+    "equipment_type": "moisture",
+    "model_name": "TM-SNS-MODEL-016",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция sensor: moisture. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "measured_parameter": {
+        "value": "moisture",
+        "type": "text",
+        "unit": null
+      },
+      "range_min": {
+        "value": 0.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "range_max": {
+        "value": 100.0,
+        "type": "number",
+        "unit": "%"
+      },
+      "supply_voltage": {
+        "value": 24.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "output_signal": {
+        "value": "0-10 V",
+        "type": "text",
+        "unit": null
+      },
+      "ip_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-001",
+    "category": "control_cabinet",
+    "equipment_type": "pump_control",
+    "model_name": "TM-CAB-MODEL-001",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: pump_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 3,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic with telemetry",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-002",
+    "category": "control_cabinet",
+    "equipment_type": "booster_control",
+    "model_name": "TM-CAB-MODEL-002",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: booster_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 1,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-003",
+    "category": "control_cabinet",
+    "equipment_type": "lift_station",
+    "model_name": "TM-CAB-MODEL-003",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: lift_station. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 40.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 4,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-004",
+    "category": "control_cabinet",
+    "equipment_type": "telemetry",
+    "model_name": "TM-CAB-MODEL-004",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: telemetry. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 40.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 3,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-005",
+    "category": "control_cabinet",
+    "equipment_type": "pump_control",
+    "model_name": "TM-CAB-MODEL-005",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: pump_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 2,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-006",
+    "category": "control_cabinet",
+    "equipment_type": "booster_control",
+    "model_name": "TM-CAB-MODEL-006",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: booster_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 63.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 4,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-007",
+    "category": "control_cabinet",
+    "equipment_type": "lift_station",
+    "model_name": "TM-CAB-MODEL-007",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: lift_station. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 4,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-008",
+    "category": "control_cabinet",
+    "equipment_type": "telemetry",
+    "model_name": "TM-CAB-MODEL-008",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: telemetry. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 3,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-009",
+    "category": "control_cabinet",
+    "equipment_type": "pump_control",
+    "model_name": "TM-CAB-MODEL-009",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: pump_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 63.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 2,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic with telemetry",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-010",
+    "category": "control_cabinet",
+    "equipment_type": "booster_control",
+    "model_name": "TM-CAB-MODEL-010",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: booster_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 1,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP65",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-011",
+    "category": "control_cabinet",
+    "equipment_type": "lift_station",
+    "model_name": "TM-CAB-MODEL-011",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: lift_station. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 63.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 3,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-012",
+    "category": "control_cabinet",
+    "equipment_type": "telemetry",
+    "model_name": "TM-CAB-MODEL-012",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: telemetry. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 40.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 2,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "manual",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-013",
+    "category": "control_cabinet",
+    "equipment_type": "pump_control",
+    "model_name": "TM-CAB-MODEL-013",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: pump_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 400.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 3,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP54",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic with telemetry",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-014",
+    "category": "control_cabinet",
+    "equipment_type": "booster_control",
+    "model_name": "TM-CAB-MODEL-014",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: booster_control. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 1,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic with telemetry",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-015",
+    "category": "control_cabinet",
+    "equipment_type": "lift_station",
+    "model_name": "TM-CAB-MODEL-015",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: lift_station. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 25.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 2,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic",
+        "type": "text",
+        "unit": null
+      }
+    }
+  },
+  {
+    "sku": "TM-CAB-016",
+    "category": "control_cabinet",
+    "equipment_type": "telemetry",
+    "model_name": "TM-CAB-MODEL-016",
+    "vendor": "TenderMatch Demo Works (fictional)",
+    "description": "Вымышленная демонстрационная позиция control_cabinet: telemetry. Параметры предназначены только для тестирования каталога; паспорт и реальные ссылки отсутствуют.",
+    "specifications": {
+      "rated_voltage": {
+        "value": 230.0,
+        "type": "number",
+        "unit": "V"
+      },
+      "rated_current": {
+        "value": 16.0,
+        "type": "number",
+        "unit": "A"
+      },
+      "motor_count": {
+        "value": 1,
+        "type": "integer",
+        "unit": "units"
+      },
+      "protection_rating": {
+        "value": "IP31",
+        "type": "text",
+        "unit": null
+      },
+      "control_mode": {
+        "value": "automatic with telemetry",
+        "type": "text",
+        "unit": null
+      }
+    }
+  }
+]
