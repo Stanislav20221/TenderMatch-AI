@@ -125,6 +125,17 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 .extraction-empty { margin: 0; color: #8492a3; font-size: 9px; line-height: 1.5; }
 .extraction-message { margin: 0; color: #3d775d; font-size: 9px; line-height: 1.5; }
 .extraction-error { display: grid; gap: 4px; margin-top: 10px; padding: 9px; border: 1px solid #f0d7d7; border-radius: 7px; color: #934f4f; background: #fff8f8; font-size: 9px; }
+.classification-mode-control { display: grid; gap: 6px; margin-bottom: 14px; }
+.paid-classification-notice { display: grid; gap: 7px; padding: 10px 12px; border: 1px solid #ead8a8; border-radius: 8px; color: #634d1a; background: #fffaf0; font-size: 12px; line-height: 1.45; }
+.paid-classification-notice p { margin: 0; }
+.paid-classification-notice label { display: flex; align-items: flex-start; gap: 8px; font-weight: 600; }
+.classification-summary { display: grid; gap: 7px; margin-top: 11px; padding: 12px; border: 1px solid #d8e3f1; border-radius: 8px; color: #40536b; background: #f7faff; font-size: 12px; line-height: 1.5; }
+.classification-summary p { margin: 0; }
+.classification-summary-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 12px; color: #263f5d; }
+.classification-summary-heading span { color: #657990; font-size: 11px; }
+.classification-conflicts { padding: 9px 10px; border-left: 3px solid #d79736; color: #75521b; background: #fff8e9; }
+.classification-warning { color: #71571f; }
+@media (max-width: 680px) { .classification-summary-heading { display: grid; } }
 .extraction-apply { width: 100%; min-height: 36px; font-size: 9px; }
 .form-grid { display: grid; gap: 13px; }
 .form-grid-two { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -158,7 +169,11 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 .primary-button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 7px 15px #2764df35; }
 .primary-button:disabled { cursor: not-allowed; opacity: .55; }
 .primary-button svg { width: 16px; height: 16px; }
-.search-button { width: 100%; }
+.search-actions { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 9px; align-items: stretch; }
+.search-button { width: auto; }
+.secondary-button.reset-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; border-radius: 7px; color: #65758b; background: #f7f9fb; font-size: 10px; white-space: nowrap; }
+.secondary-button.reset-button:hover:not(:disabled) { color: #4d6078; border-color: #cfd9e5; background: #eef2f6; }
+.reset-button svg { width: 15px; height: 15px; }
 .button-arrow { margin-left: auto; padding-right: 11px; font-size: 17px; font-weight: 400; }
 .submit-footnote { margin: 8px 0 0; color: #a0aab6; text-align: center; font-size: 9px; }
 
@@ -208,6 +223,10 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 .similarity-block strong { color: #315da8; font: 700 13px/1.2 Manrope, sans-serif; }
 .result-description { margin: 11px 0 10px; color: #617186; font-size: 9px; line-height: 1.55; }
 .compatibility-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 11px; padding: 9px 0; border-top: 1px solid #eff2f6; border-bottom: 1px solid #eff2f6; }
+.functional-badge { display: inline-flex; align-items: center; padding: 3px 6px; border-radius: 999px; font-size: 8px; font-weight: 700; }
+.functional-confirmed { color: #18734b; background: #e8f7ef; }.functional-review { color: #946a15; background: #fff4d8; }.functional-incompatible { color: #a13e3e; background: #fff0ed; }.functional-unassessed { color: #68798e; background: #eef2f6; }
+.functional-intent-note { margin: 0 0 12px; padding: 9px 11px; border: 1px solid #dce7f3; border-radius: 7px; color: #53677f; background: #f5f9fd; font-size: 9px; line-height: 1.6; }
+.functional-checks { display: grid; gap: 3px; padding: 4px 0 8px; }.functional-check { margin: 0; color: #65758a; font-size: 8px; line-height: 1.5; }.functional-check-review { color: #8a671b; }.functional-check-incompatible { color: #a13e3e; }
 .compatibility-badge, .index-status { display: inline-flex; align-items: center; gap: 5px; font-size: 8px; font-weight: 700; white-space: nowrap; }
 .badge-indicator { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: currentColor; }
 .badge-confirmed { color: #23845d; }.badge-unknown { color: #a46d17; }.badge-not-specified { color: #6f7d8e; }
@@ -298,7 +317,7 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
   .quality-state-pill { align-self: flex-start; }.quality-empty { min-height: 0; align-items: flex-start; flex-direction: column; gap: 18px; padding: 17px; }.quality-illustration { width: 100%; max-width: 240px; height: 130px; flex-basis: 130px; }.quality-chart-axis { right: 15px; left: 24px; }.bar-a { left: 48px; }.bar-b { left: 88px; }.bar-c { left: 128px; }.bar-d { left: 168px; }.point-a { left: 52px; }.point-b { left: 92px; }.point-c { left: 132px; }.point-d { left: 172px; }.quality-empty-copy h2 { font-size: 18px; }.metrics-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }.metric-card { min-height: 123px; padding: 11px; }.metric-card-top > span:first-child { font-size: 11px; }.metric-card p { min-height: 38px; }.comparison-panel { padding: 15px; }.comparison-empty { grid-template-columns: 1fr; gap: 10px; padding: 12px; }.comparison-divider { width: 100%; height: 1px; }.comparison-empty > p { grid-column: auto; }.result-method-note { font-size: 8px; }
 }
 @media (max-width: 390px) {
-  .main-content { padding-right: 11px; padding-left: 11px; }.page-heading h1 { font-size: 23px; }.form-grid-two { grid-template-columns: 1fr; }.requirements-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.result-title-line h3 { max-width: 138px; }.similarity-block span { font-size: 7px; }.similarity-block strong { font-size: 11px; }.catalog-overview > div { padding: 8px 6px; }.catalog-overview span { font-size: 6px; }.catalog-overview strong { font-size: 11px; }
+  .main-content { padding-right: 11px; padding-left: 11px; }.page-heading h1 { font-size: 23px; }.form-grid-two { grid-template-columns: 1fr; }.requirements-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.search-actions { grid-template-columns: 1fr; gap: 7px; }.reset-button { min-height: 38px; }.result-title-line h3 { max-width: 138px; }.similarity-block span { font-size: 7px; }.similarity-block strong { font-size: 11px; }.catalog-overview > div { padding: 8px 6px; }.catalog-overview span { font-size: 6px; }.catalog-overview strong { font-size: 11px; }
 }
 
 @media (max-width: 700px) {

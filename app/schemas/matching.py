@@ -19,6 +19,7 @@ from app.schemas.specifications import (
     SENSOR_RANGE_UNITS,
     EquipmentCategory,
 )
+from app.services.functional_search import FunctionalCheck, FunctionalStatus
 from app.schemas.units import normalize_unit_value
 
 RequirementValue = StrictStr | StrictInt | StrictFloat | StrictBool
@@ -160,6 +161,15 @@ class MatchItem(BaseModel):
     unknown_requirements: list[str]
     pump_working_point_verified: bool | None = None
     technical_note: str | None = None
+    functional_status: FunctionalStatus = "not_assessed"
+    functional_checks: list[FunctionalCheck] = Field(default_factory=list)
+
+
+class FunctionalIntentSummary(BaseModel):
+    kind: str
+    category: EquipmentCategory
+    label: str
+    applied_as_category_filter: bool = False
 
 
 class TenderMatchResponse(BaseModel):
@@ -172,3 +182,7 @@ class TenderMatchResponse(BaseModel):
     unknown_candidate_count: int
     items: list[MatchItem]
     unknown_items: list[MatchItem]
+    functional_intent: FunctionalIntentSummary | None = None
+    review_items: list[MatchItem] = Field(default_factory=list)
+    excluded_items: list[MatchItem] = Field(default_factory=list)
+    excluded_count: int = 0

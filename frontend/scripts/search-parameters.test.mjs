@@ -1,6 +1,66 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { makeRequirements } from "../lib/search-parameters.ts";
+import {
+  categoryFilterStatus,
+  INITIAL_SEARCH_CATEGORY,
+  makeMatchRequest,
+  makeRequirements,
+  NO_CATEGORY_OPTION_LABEL,
+} from "../lib/search-parameters.ts";
+
+const categoryLabels = {
+  pump: "Насосы",
+  valve: "Арматура",
+  flow_meter: "Расходомеры",
+  sensor: "Датчики",
+  control_cabinet: "Шкафы управления",
+};
+
+test("new search has no category and makes an unrestricted request", () => {
+  assert.equal(INITIAL_SEARCH_CATEGORY, null);
+  assert.equal(NO_CATEGORY_OPTION_LABEL, "Не определена — поиск по всем категориям");
+  assert.equal(categoryFilterStatus(null, "unselected", categoryLabels), NO_CATEGORY_OPTION_LABEL);
+
+  const request = makeMatchRequest(
+    "  move water to the pipeline  ",
+    null,
+    "centrifugal",
+    { flow: { type: "number", unit: "m3/h", operator: "gte", value: 10 } },
+    false,
+  );
+  assert.deepEqual(request, {
+    query: "move water to the pipeline",
+    category: null,
+    requirements: {},
+    top_k: 5,
+    exact: false,
+  });
+});
+
+test("manual category selection is described and adds the categorical filter", () => {
+  assert.equal(
+    categoryFilterStatus("pump", "manual", categoryLabels),
+    "Категория «Насосы» выбрана вручную и применяется как фильтр.",
+  );
+  assert.deepEqual(
+    makeMatchRequest("need a pump", "pump", "centrifugal", {}, true),
+    {
+      query: "need a pump",
+      category: "pump",
+      equipment_type: "centrifugal",
+      requirements: {},
+      top_k: 5,
+      exact: true,
+    },
+  );
+});
+
+test("a classifier category is labeled as a user-confirmed filter only after application", () => {
+  assert.equal(
+    categoryFilterStatus("pump", "classification", categoryLabels),
+    "Категория «Насосы» предложена анализатором и подтверждена пользователем.",
+  );
+});
 
 test("numeric and text requirements use the backend's canonical pump units", () => {
   const fields = [
@@ -43,6 +103,16 @@ test("sensor range units follow its selected subtype", () => {
 
   assert.equal(requirements.range_min.unit, "°C");
   assert.equal(requirements.range_max.unit, "°C");
+});
+
+test("category-specific fields are never converted into global search requirements", () => {
+  const requirements = makeRequirements(
+    { flow: "10" },
+    [{ key: "flow", type: "number", unit: "m3/h", operator: "gte" }],
+    null,
+    "",
+  );
+  assert.deepEqual(requirements, {});
 });
 
 test("manual and extracted requirements preserve an explicit numeric range", () => {

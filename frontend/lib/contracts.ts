@@ -75,9 +75,38 @@ export type RequirementsExtractionResponse = {
   warnings: string[];
 };
 
+export type ClassificationMode = "rules" | "llm" | "hybrid";
+
+export type ClassificationLabelResult = {
+  category: EquipmentCategory | null;
+  equipment_type: string | null;
+  ambiguous: boolean;
+  needs_review: boolean;
+  out_of_scope: boolean;
+  source?: "rules" | "llm";
+};
+
+export type ClassificationAnalysisResponse = {
+  query: string;
+  mode: ClassificationMode;
+  category: EquipmentCategory | null;
+  equipment_type: string | null;
+  source: "rules" | "llm" | "agreement" | "unresolved";
+  rule_result: ClassificationLabelResult | null;
+  llm_result: ClassificationLabelResult | null;
+  conflicts: { field: "category" | "equipment_type"; rules_value: string | null; llm_value: string | null }[];
+  ambiguous: boolean;
+  needs_review: boolean;
+  out_of_scope: boolean;
+  technical_parameters: RequirementsExtractionResponse;
+  warnings: string[];
+  model: string | null;
+  prompt_version: string | null;
+};
+
 export type MatchRequest = {
   query: string;
-  category: EquipmentCategory;
+  category: EquipmentCategory | null;
   equipment_type?: string;
   requirements: Record<string, SpecificationRequirement>;
   top_k: 5;
@@ -93,6 +122,14 @@ export type MatchItem = {
   unknown_requirements: string[];
   pump_working_point_verified: boolean | null;
   technical_note: string | null;
+  functional_status?: "confirmed" | "review" | "incompatible" | "not_assessed";
+  functional_checks?: {
+    capability: string;
+    status: "confirmed" | "review" | "incompatible";
+    requirement: string;
+    evidence: string | null;
+    reason: string;
+  }[];
 };
 
 export type MatchResponse = {
@@ -105,4 +142,13 @@ export type MatchResponse = {
   unknown_candidate_count: number;
   items: MatchItem[];
   unknown_items: MatchItem[];
+  functional_intent?: {
+    kind: string;
+    category: EquipmentCategory;
+    label: string;
+    applied_as_category_filter: boolean;
+  } | null;
+  review_items?: MatchItem[];
+  excluded_items?: MatchItem[];
+  excluded_count?: number;
 };

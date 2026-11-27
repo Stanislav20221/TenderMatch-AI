@@ -1,6 +1,8 @@
 from datetime import UTC, datetime
 
+import pytest
 from sqlalchemy.dialects import postgresql
+from pydantic import ValidationError
 
 from app.schemas.matching import TenderMatchRequest
 from app.services.compatibility import classify_compatibility
@@ -130,6 +132,37 @@ def test_sql_applies_category_and_technical_filters_before_vector_ranking() -> N
     assert " <=> " in sql[order_by:limit]
     assert where < order_by < limit
     assert statement._limit_clause.value == 5
+
+
+def test_search_without_category_runs_globally_and_keeps_empty_requirements() -> None:
+    request = TenderMatchRequest.model_validate({
+        "query": "move liquid through the pipeline",
+        "category": None,
+        "requirements": {},
+        "top_k": 5,
+    })
+    statement = build_search_statement(request, [0.0] * 1536)
+    sql = str(statement.compile(dialect=postgresql.dialect()))
+    where = sql.index("WHERE")
+    order_by = sql.index("ORDER BY")
+
+    assert request.category is None
+    assert request.equipment_type is None
+    assert request.requirements == {}
+    assert "equipment.category" not in sql[where:order_by]
+    assert "equipment.embedding IS NOT NULL" in sql[where:order_by]
+    assert " <=> " in sql[order_by:]
+
+
+def test_category_specific_requirements_cannot_be_sent_without_category() -> None:
+    with pytest.raises(ValidationError, match="category is required"):
+        TenderMatchRequest.model_validate({
+            "query": "pump with minimum flow",
+            "category": None,
+            "requirements": {
+                "flow": {"type": "number", "unit": "m3/h", "operator": "gte", "value": 10},
+            },
+        })
 
 
 def test_exact_query_materializes_filtered_candidates_before_vector_sort() -> None:

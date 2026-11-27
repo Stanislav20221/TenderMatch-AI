@@ -1,0 +1,294 @@
+{
+  "status": "evaluated",
+  "created_at": "2026-11-26T17:21:30.671764+00:00",
+  "dataset": "data/classification_evaluation.json",
+  "dataset_sha256": "d30b8ffe5f61930ce1c7007cf67234c14cf8d752cb51458b875dbbb05debac33",
+  "evaluation_key": "edac3364d7f8e7b5791c4e8a41f3666d256f0ee836da6b2c9b4e869769af6f1c",
+  "case_ids": [
+    "CL-001",
+    "CL-002",
+    "CL-003",
+    "CL-004",
+    "CL-005"
+  ],
+  "dataset_is_independently_labeled": true,
+  "query_count": 5,
+  "last_execution_openai_request_count": 5,
+  "runs": {
+    "llm": {
+      "completed_at": "2026-11-26T17:21:30.657892+00:00",
+      "model": "gpt-6-luna",
+      "prompt_version": "equipment-classification-v3",
+      "openai_request_count": 6,
+      "new_openai_request_count": 5,
+      "reused_llm_predictions": false,
+      "reused_llm_prediction_count": 0,
+      "token_usage": {
+        "prompt_tokens": 8710,
+        "completion_tokens": 187,
+        "total_tokens": 8897,
+        "cases_with_usage": 5,
+        "query_count": 5,
+        "complete": true
+      },
+      "metrics": {
+        "category": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "abstention_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "pump"
+            ],
+            "rows": {
+              "pump": {
+                "pump": 5
+              }
+            }
+          },
+          "per_class": {
+            "pump": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5
+            }
+          }
+        },
+        "equipment_type": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "abstention_rate": 0.2,
+          "confusion_matrix": {
+            "labels": [
+              "__unknown__",
+              "pump:booster",
+              "pump:centrifugal",
+              "pump:drainage",
+              "pump:submersible"
+            ],
+            "rows": {
+              "__unknown__": {
+                "__unknown__": 1,
+                "pump:booster": 0,
+                "pump:centrifugal": 0,
+                "pump:drainage": 0,
+                "pump:submersible": 0
+              },
+              "pump:booster": {
+                "__unknown__": 0,
+                "pump:booster": 1,
+                "pump:centrifugal": 0,
+                "pump:drainage": 0,
+                "pump:submersible": 0
+              },
+              "pump:centrifugal": {
+                "__unknown__": 0,
+                "pump:booster": 0,
+                "pump:centrifugal": 1,
+                "pump:drainage": 0,
+                "pump:submersible": 0
+              },
+              "pump:drainage": {
+                "__unknown__": 0,
+                "pump:booster": 0,
+                "pump:centrifugal": 0,
+                "pump:drainage": 1,
+                "pump:submersible": 0
+              },
+              "pump:submersible": {
+                "__unknown__": 0,
+                "pump:booster": 0,
+                "pump:centrifugal": 0,
+                "pump:drainage": 0,
+                "pump:submersible": 1
+              }
+            }
+          },
+          "per_class": {
+            "__unknown__": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "pump:booster": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "pump:centrifugal": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "pump:drainage": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            },
+            "pump:submersible": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            }
+          }
+        },
+        "needs_review": {
+          "accuracy": 1.0,
+          "precision_macro": 1.0,
+          "recall_macro": 1.0,
+          "macro_f1": 1.0,
+          "abstention_rate": 0.0,
+          "confusion_matrix": {
+            "labels": [
+              "false",
+              "true"
+            ],
+            "rows": {
+              "false": {
+                "false": 4,
+                "true": 0
+              },
+              "true": {
+                "false": 0,
+                "true": 1
+              }
+            }
+          },
+          "per_class": {
+            "false": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 4
+            },
+            "true": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1
+            }
+          }
+        },
+        "needs_review_fraction": 0.2,
+        "query_count": 5
+      },
+      "per_case": [
+        {
+          "id": "CL-001",
+          "text": "Для перекачки чистой воды нужен центробежный насос в систему водоснабжения.",
+          "gold_category": "pump",
+          "gold_type": "centrifugal",
+          "predicted_category": "pump",
+          "predicted_type": "centrifugal",
+          "needs_review": false,
+          "llm_prediction": {
+            "category": "pump",
+            "equipment_type": "centrifugal",
+            "ambiguous": false,
+            "needs_review": false,
+            "out_of_scope": false
+          },
+          "token_usage": {
+            "prompt_tokens": 1747,
+            "completion_tokens": 38,
+            "total_tokens": 1785
+          }
+        },
+        {
+          "id": "CL-002",
+          "text": "Погружной агрегат для осушения дренажного колодца.",
+          "gold_category": "pump",
+          "gold_type": "submersible",
+          "predicted_category": "pump",
+          "predicted_type": "submersible",
+          "needs_review": false,
+          "llm_prediction": {
+            "category": "pump",
+            "equipment_type": "submersible",
+            "ambiguous": false,
+            "needs_review": false,
+            "out_of_scope": false
+          },
+          "token_usage": {
+            "prompt_tokens": 1745,
+            "completion_tokens": 38,
+            "total_tokens": 1783
+          }
+        },
+        {
+          "id": "CL-003",
+          "text": "Требуется насос для грязной воды из подвала.",
+          "gold_category": "pump",
+          "gold_type": null,
+          "predicted_category": "pump",
+          "predicted_type": null,
+          "needs_review": true,
+          "llm_prediction": {
+            "category": "pump",
+            "equipment_type": null,
+            "ambiguous": true,
+            "needs_review": true,
+            "out_of_scope": false
+          },
+          "token_usage": {
+            "prompt_tokens": 1738,
+            "completion_tokens": 36,
+            "total_tokens": 1774
+          }
+        },
+        {
+          "id": "CL-004",
+          "text": "Для канализационной станции нужен дренажный насос.",
+          "gold_category": "pump",
+          "gold_type": "drainage",
+          "predicted_category": "pump",
+          "predicted_type": "drainage",
+          "needs_review": false,
+          "llm_prediction": {
+            "category": "pump",
+            "equipment_type": "drainage",
+            "ambiguous": false,
+            "needs_review": false,
+            "out_of_scope": false
+          },
+          "token_usage": {
+            "prompt_tokens": 1739,
+            "completion_tokens": 38,
+            "total_tokens": 1777
+          }
+        },
+        {
+          "id": "CL-005",
+          "text": "Повысительная установка: насосный агрегат для увеличения давления.",
+          "gold_category": "pump",
+          "gold_type": "booster",
+          "predicted_category": "pump",
+          "predicted_type": "booster",
+          "needs_review": false,
+          "llm_prediction": {
+            "category": "pump",
+            "equipment_type": "booster",
+            "ambiguous": false,
+            "needs_review": false,
+            "out_of_scope": false
+          },
+          "token_usage": {
+            "prompt_tokens": 1741,
+            "completion_tokens": 37,
+            "total_tokens": 1778
+          }
+        }
+      ]
+    }
+  }
+}

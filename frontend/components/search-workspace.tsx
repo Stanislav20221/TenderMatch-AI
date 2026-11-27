@@ -1,17 +1,32 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { apiRequest, describeApiError, getSpecificationValue } from "@/lib/api";
 import { displayUnit } from "@/lib/format";
-import { compatibilityPresentation } from "@/lib/compatibility-presentation";
+import { compatibilityPresentation, functionalPresentation } from "@/lib/compatibility-presentation";
+import { RequestGeneration, resetSearchForm } from "@/lib/search-form-reset";
+import { classificationSourceLabel, classificationValue } from "@/lib/classification-presentation";
 import { equipmentCategoryLabels } from "@/lib/equipment-labels";
-import { isSearchResultCurrent, makeRequirements, matchRequestFingerprint, sensorRangeUnits, type RequirementField } from "@/lib/search-parameters";
+import {
+  categoryFilterStatus,
+  INITIAL_SEARCH_CATEGORY,
+  isSearchResultCurrent,
+  makeMatchRequest,
+  makeRequirements,
+  matchRequestFingerprint,
+  NO_CATEGORY_OPTION_LABEL,
+  sensorRangeUnits,
+  type CategorySelectionOrigin,
+  type RequirementField,
+} from "@/lib/search-parameters";
 import type {
   CatalogStats,
   EquipmentCategory,
   RequirementOperator,
   RequirementsExtractionResponse,
+  ClassificationAnalysisResponse,
+  ClassificationMode,
   MatchItem,
   MatchRequest,
   MatchResponse,
@@ -19,8 +34,10 @@ import type {
 import {
   applyEquipmentSelection,
   applyRequirementDraft,
+  canApplyExtractedRequirements,
   equipmentTypeLabel,
-  requestRequirementExtraction,
+  manuallySelectEquipmentCategory,
+  requestClassification,
   type ExtractionDraftItem,
   type EquipmentSelectionDraft,
 } from "@/lib/requirement-extraction";
@@ -142,7 +159,24 @@ const operatorLabels: Record<RequirementOperator, string> = {
   between: "в диапазоне",
 };
 
-const initialCategory: EquipmentCategory = "pump";
+const emptyCategoryDefinition: CategoryDefinition = { types: [], fields: [] };
+
+type ReviewedExtraction = RequirementsExtractionResponse & {
+  classification: ClassificationAnalysisResponse;
+};
+
+function ClassificationSummary({ analysis }: { analysis: ClassificationAnalysisResponse }) {
+  const sourceLabel = classificationSourceLabel(analysis.source);
+  return <section className="classification-summary" aria-label="Результат классификации">
+    <div className="classification-summary-heading"><strong>Классификация: {sourceLabel}</strong>{analysis.model && <span>{analysis.model} · {analysis.prompt_version}</span>}</div>
+    {analysis.rule_result && <p><b>Правила:</b> {classificationValue(analysis.rule_result.category, analysis.rule_result.equipment_type, analysis.rule_result.out_of_scope, equipmentCategoryLabels, categories)}{analysis.rule_result.needs_review ? " · требуется проверка" : ""}</p>}
+    {analysis.llm_result && <p><b>Few-shot LLM:</b> {classificationValue(analysis.llm_result.category, analysis.llm_result.equipment_type, analysis.llm_result.out_of_scope, equipmentCategoryLabels, categories)}{analysis.llm_result.needs_review ? " · требуется проверка" : ""}</p>}
+    {analysis.conflicts.length > 0 && <div className="classification-conflicts" role="alert"><strong>Методы расходятся</strong>{analysis.conflicts.map((conflict) => <p key={conflict.field}>{conflict.field === "category" ? "Категория" : "Тип"}: правила — {conflict.rules_value ?? "не определено"}; LLM — {conflict.llm_value ?? "не определено"}.</p>)}</div>}
+    {analysis.warnings.map((warning) => <p className="classification-warning" key={warning}>{warning}</p>)}
+    {analysis.needs_review && <p className="classification-warning">Проверьте значения и подтвердите их вручную. Технические параметры извлечены отдельно детерминированным парсером.</p>}
+  </section>;
+}
+
 function FieldIcon() {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 4v6M4 17h16m-3-3v6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>;
 }
@@ -151,9 +185,15 @@ function SearchIcon() {
   return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" strokeWidth="1.8"/><path d="m16 16 4.2 4.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
 }
 
+function ResetIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.8 9A7.5 7.5 0 1 1 4 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="M4.8 4.8V9h4.1" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+}
+
 function SearchResultCard({ item }: { item: MatchItem }) {
   const [expanded, setExpanded] = useState(false);
   const compatibility = compatibilityPresentation(item.compatibility_status);
+  const functional = functionalPresentation(item.functional_status);
+  const functionalChecks = item.functional_checks ?? [];
   const checked = item.matched_requirements.map((key) => fieldNames[key] ?? key);
   const unresolved = item.unknown_requirements.map((key) => fieldNames[key] ?? key);
   const specs = Object.entries(item.equipment.specifications)
@@ -183,9 +223,15 @@ function SearchResultCard({ item }: { item: MatchItem }) {
         <span className={`compatibility-badge ${compatibility.badgeClass}`}>
           <span className="badge-indicator" />{compatibility.label}
         </span>
+        <span className={`functional-badge ${functional.className}`}>{functional.label}</span>
         {checked.length > 0 && <span className="check-summary">Проверено: {checked.join(", ")}</span>}
         {unresolved.length > 0 && <span className="check-summary unknown-summary">Неизвестно: {unresolved.join(", ")}</span>}
       </div>
+      {functionalChecks.length > 0 && <div className="functional-checks">
+        {functionalChecks.map((check) => <p className={`functional-check functional-check-${check.status}`} key={check.capability}>
+          <strong>{check.capability}:</strong> {check.reason}{check.evidence ? ` Данные: ${check.evidence}.` : ""}
+        </p>)}
+      </div>}
       {item.technical_note && <div className="engineering-note"><strong>Инженерное примечание</strong><span>{item.technical_note}</span></div>}
       <Link className="request-action-link" href={`/request/${item.equipment.id}`}>Сформировать заявку</Link>
       <div className="specs-strip">
@@ -197,22 +243,27 @@ function SearchResultCard({ item }: { item: MatchItem }) {
 }
 
 export function SearchWorkspace() {
-  const [category, setCategory] = useState<EquipmentCategory>(initialCategory);
+  const [category, setCategory] = useState<EquipmentCategory | null>(INITIAL_SEARCH_CATEGORY);
+  const [categoryOrigin, setCategoryOrigin] = useState<CategorySelectionOrigin>("unselected");
   const [categoryManuallySelected, setCategoryManuallySelected] = useState(false);
   const [equipmentType, setEquipmentType] = useState("");
   const [equipmentTypeManuallySelected, setEquipmentTypeManuallySelected] = useState(false);
+  const [equipmentTypeOrigin, setEquipmentTypeOrigin] = useState<CategorySelectionOrigin>("unselected");
   const [query, setQuery] = useState("");
   const [values, setValues] = useState<Record<string, string>>({});
   const [operators, setOperators] = useState<Record<string, RequirementOperator>>({});
   const [upperValues, setUpperValues] = useState<Record<string, string>>({});
   const [exact, setExact] = useState(false);
+  const [classificationMode, setClassificationMode] = useState<ClassificationMode>("rules");
+  const [paidConfirmationQuery, setPaidConfirmationQuery] = useState<string | null>(null);
+  const paidClassificationConfirmed = paidConfirmationQuery === query;
   const [loading, setLoading] = useState(false);
   const [searchSnapshot, setSearchSnapshot] = useState<{ fingerprint: string; response: MatchResponse } | null>(null);
   const [searchError, setSearchError] = useState<{ title: string; description: string } | null>(null);
   const [stats, setStats] = useState<CatalogStats | null>(null);
   const [statsError, setStatsError] = useState(false);
   const [extracting, setExtracting] = useState(false);
-  const [extraction, setExtraction] = useState<RequirementsExtractionResponse | null>(null);
+  const [extraction, setExtraction] = useState<ReviewedExtraction | null>(null);
   const [extractionDraft, setExtractionDraft] = useState<ExtractionDraftItem[]>([]);
   const [selectionDraft, setSelectionDraft] = useState<EquipmentSelectionDraft>({
     category: null,
@@ -225,20 +276,20 @@ export function SearchWorkspace() {
   });
   const [extractionError, setExtractionError] = useState<{ title: string; description: string } | null>(null);
   const [extractionMessage, setExtractionMessage] = useState<string | null>(null);
-  const categoryDefinition = categories[category];
+  const searchRequestGeneration = useRef(new RequestGeneration());
+  const classificationRequestGeneration = useRef(new RequestGeneration());
+  const categoryDefinition = category ? categories[category] : emptyCategoryDefinition;
   const requirements = useMemo(() => makeRequirements(values, categoryDefinition.fields, category, equipmentType, operators, upperValues), [values, categoryDefinition.fields, category, equipmentType, operators, upperValues]);
-  const currentMatchRequest = useMemo<MatchRequest | null>(() => query.trim() ? ({
-    query: query.trim(),
-    category,
-    ...(equipmentType ? { equipment_type: equipmentType } : {}),
-    requirements,
-    top_k: 5,
-    exact,
-  }) : null, [query, category, equipmentType, requirements, exact]);
+  const currentMatchRequest = useMemo<MatchRequest | null>(
+    () => makeMatchRequest(query, category, equipmentType, requirements, exact),
+    [query, category, equipmentType, requirements, exact],
+  );
   const currentRequestFingerprint = currentMatchRequest ? matchRequestFingerprint(currentMatchRequest) : null;
   const result = isSearchResultCurrent(searchSnapshot?.fingerprint ?? null, currentRequestFingerprint)
     ? searchSnapshot?.response ?? null
     : null;
+  const reviewItems = result?.review_items ?? [];
+  const excludedItems = result?.excluded_items ?? [];
 
   useEffect(() => {
     let active = true;
@@ -248,16 +299,113 @@ export function SearchWorkspace() {
     return () => { active = false; };
   }, []);
 
-  function changeCategory(next: EquipmentCategory) {
-    setCategory(next);
-    setCategoryManuallySelected(true);
-    setEquipmentType("");
-    setEquipmentTypeManuallySelected(false);
+  useEffect(() => () => {
+    searchRequestGeneration.current.invalidate();
+    classificationRequestGeneration.current.invalidate();
+  }, []);
+
+  function resetSearch() {
+    resetSearchForm({
+      setQuery,
+      setCategory,
+      setCategoryOrigin,
+      setCategoryManuallySelected,
+      setEquipmentType,
+      setEquipmentTypeManuallySelected,
+      setEquipmentTypeOrigin,
+      setValues,
+      setOperators,
+      setUpperValues,
+      setExact,
+      setClassificationMode,
+      setPaidConfirmationQuery,
+      setLoading,
+      setSearchSnapshot,
+      setSearchError,
+      setExtracting,
+      setExtraction,
+      setExtractionDraft,
+      setSelectionDraft,
+      setExtractionError,
+      setExtractionMessage,
+    }, () => {
+      searchRequestGeneration.current.invalidate();
+      classificationRequestGeneration.current.invalidate();
+    });
+  }
+
+  function changeCategory(next: EquipmentCategory | null) {
+    const selection = manuallySelectEquipmentCategory({
+      category,
+      equipmentType,
+      categoryManuallySelected,
+      typeManuallySelected: equipmentTypeManuallySelected,
+      hasExistingRequirements: false,
+      hasTypeDependentRequirements: false,
+    }, next);
+    setCategory(selection.category);
+    setCategoryOrigin("manual");
+    setCategoryManuallySelected(selection.categoryManuallySelected);
+    setEquipmentType(selection.equipmentType);
+    setEquipmentTypeManuallySelected(selection.typeManuallySelected);
+    setEquipmentTypeOrigin("unselected");
     setValues({});
     setOperators({});
     setUpperValues({});
     setSearchSnapshot(null);
     setSearchError(null);
+    setExtraction(null);
+    setExtractionDraft([]);
+    setSelectionDraft({ category: null, equipmentType: null, applyCategory: false, applyType: false, replaceCategory: false, replaceType: false, replaceRequirements: false });
+    setExtractionMessage(null);
+    setExtractionError(null);
+  }
+
+  function changeQuery(nextQuery: string) {
+    setQuery(nextQuery);
+    setPaidConfirmationQuery(null);
+    setSearchSnapshot(null);
+    setSearchError(null);
+    setExtraction(null);
+    setExtractionDraft([]);
+    setSelectionDraft({ category: null, equipmentType: null, applyCategory: false, applyType: false, replaceCategory: false, replaceType: false, replaceRequirements: false });
+    setExtractionMessage(null);
+    setExtractionError(null);
+    if (categoryOrigin === "classification") {
+      setCategory(INITIAL_SEARCH_CATEGORY);
+      setCategoryOrigin("unselected");
+      setCategoryManuallySelected(false);
+      setEquipmentType("");
+      setEquipmentTypeManuallySelected(false);
+      setEquipmentTypeOrigin("unselected");
+      setValues({});
+      setOperators({});
+      setUpperValues({});
+    } else if (equipmentTypeOrigin === "classification") {
+      setEquipmentType("");
+      setEquipmentTypeManuallySelected(false);
+      setEquipmentTypeOrigin("unselected");
+      if (category === "sensor") {
+        setValues((current) => {
+          const next = { ...current };
+          delete next.range_min;
+          delete next.range_max;
+          return next;
+        });
+        setOperators((current) => {
+          const next = { ...current };
+          delete next.range_min;
+          delete next.range_max;
+          return next;
+        });
+        setUpperValues((current) => {
+          const next = { ...current };
+          delete next.range_min;
+          delete next.range_max;
+          return next;
+        });
+      }
+    }
   }
 
   function changeEquipmentType(next: string) {
@@ -283,6 +431,7 @@ export function SearchWorkspace() {
     }
     setEquipmentType(next);
     setEquipmentTypeManuallySelected(true);
+    setEquipmentTypeOrigin("manual");
     setSearchSnapshot(null);
     setSearchError(null);
   }
@@ -298,6 +447,7 @@ export function SearchWorkspace() {
     if (!currentMatchRequest) return;
     const body = currentMatchRequest;
     const fingerprint = matchRequestFingerprint(body);
+    const requestToken = searchRequestGeneration.current.begin();
     setLoading(true);
     setSearchSnapshot(null);
     setSearchError(null);
@@ -306,32 +456,41 @@ export function SearchWorkspace() {
         method: "POST",
         body: JSON.stringify(body),
       });
+      if (!searchRequestGeneration.current.isCurrent(requestToken)) return;
       setSearchSnapshot({ fingerprint, response: data });
     } catch (error) {
+      if (!searchRequestGeneration.current.isCurrent(requestToken)) return;
       setSearchError(describeApiError(error));
     } finally {
-      setLoading(false);
+      if (searchRequestGeneration.current.isCurrent(requestToken)) setLoading(false);
     }
   }
 
   async function recognizeRequirements() {
     if (!query.trim()) return;
+    if (classificationMode !== "rules" && !paidClassificationConfirmed) {
+      setExtractionError({ title: "Требуется подтверждение", description: "Выберите подтверждение внешнего платного API-вызова перед запуском классификации." });
+      return;
+    }
+    const requestToken = classificationRequestGeneration.current.begin();
     setExtracting(true);
     setExtractionError(null);
     setExtractionMessage(null);
     try {
-      const data = await requestRequirementExtraction(query);
-      setExtraction(data);
+      const data = await requestClassification(query, classificationMode, paidClassificationConfirmed);
+      if (!classificationRequestGeneration.current.isCurrent(requestToken)) return;
+      const technical = data.technical_parameters;
+      setExtraction({ ...technical, classification: data });
       setSelectionDraft({
         category: data.category,
         equipmentType: data.equipment_type,
-        applyCategory: data.category !== null && data.category_unambiguous,
-        applyType: data.equipment_type !== null && data.equipment_type_unambiguous,
+        applyCategory: data.category !== null && !data.ambiguous,
+        applyType: data.equipment_type !== null && !data.ambiguous,
         replaceCategory: false,
         replaceType: false,
         replaceRequirements: false,
       });
-      setExtractionDraft(data.requirements.map((item, index) => ({
+      setExtractionDraft(technical.requirements.map((item, index) => ({
         id: `${item.field}-${index}`,
         field: item.field,
         type: item.type,
@@ -349,6 +508,7 @@ export function SearchWorkspace() {
         replaceExisting: false,
       })));
     } catch (error) {
+      if (!classificationRequestGeneration.current.isCurrent(requestToken)) return;
       setExtractionError(describeApiError(error));
       setExtraction(null);
       setExtractionDraft([]);
@@ -362,7 +522,10 @@ export function SearchWorkspace() {
         replaceRequirements: false,
       });
     } finally {
-      setExtracting(false);
+      if (classificationRequestGeneration.current.isCurrent(requestToken)) {
+        setExtracting(false);
+        setPaidConfirmationQuery(null);
+      }
     }
   }
 
@@ -404,7 +567,7 @@ export function SearchWorkspace() {
       nextForm = { values: nextValues, operators: nextOperators, upperValues: nextUpperValues };
     }
     const sensorRangeRequested = extraction.requirements.some((item) => item.field === "range_min" || item.field === "range_max");
-    const requirementsCanApply = extraction.category === selection.category
+    const requirementsCanApply = canApplyExtractedRequirements(extraction.category, selection.category)
       && !(selection.category === "sensor" && sensorRangeRequested && extraction.equipment_type !== selection.equipmentType);
     const applied = requirementsCanApply
       ? applyRequirementDraft(nextForm, extractionDraft, true)
@@ -414,6 +577,14 @@ export function SearchWorkspace() {
     setEquipmentType(selection.equipmentType);
     setCategoryManuallySelected(selection.categoryManuallySelected);
     setEquipmentTypeManuallySelected(selection.typeManuallySelected);
+    if (selection.category !== category && selection.appliedFields.includes("category")) {
+      setCategoryOrigin("classification");
+    }
+    if (selection.equipmentType !== equipmentType && selection.appliedFields.includes("equipment_type")) {
+      setEquipmentTypeOrigin("classification");
+    } else if (categoryChanged && !selection.equipmentType) {
+      setEquipmentTypeOrigin("unselected");
+    }
     setValues(applied.values);
     setOperators(applied.operators);
     setUpperValues(applied.upperValues);
@@ -458,9 +629,32 @@ export function SearchWorkspace() {
       <div className="search-layout">
         <section className="panel request-panel">
           <div className="panel-heading"><div className="panel-step">01</div><div><h2>Параметры заявки</h2><p>Опишите потребность и задайте жёсткие ограничения</p></div></div>
-          <form onSubmit={submitSearch}>
+          <form onSubmit={submitSearch} onChangeCapture={(event) => {
+            if (event.target instanceof HTMLTextAreaElement && event.target.id === "request-text") {
+              setPaidConfirmationQuery(null);
+            }
+          }}>
+            <div className="classification-mode-control">
+              <label className="form-label" htmlFor="classification-mode">Метод анализа заявки</label>
+              <select id="classification-mode" className="form-select" value={classificationMode} disabled={loading || extracting} onChange={(event) => {
+                setClassificationMode(event.target.value as ClassificationMode);
+                setExtraction(null);
+                setExtractionDraft([]);
+                setExtractionError(null);
+                setExtractionMessage(null);
+                setPaidConfirmationQuery(null);
+              }}>
+                <option value="rules">Правила (без LLM)</option>
+                <option value="llm">Few-shot LLM</option>
+                <option value="hybrid">Гибридный анализ</option>
+              </select>
+              {classificationMode !== "rules" && <div className="paid-classification-notice">
+                <p>Этот режим отправит текст заявки во внешний OpenAI API и может тарифицироваться. Ключ хранится только на backend.</p>
+                <label><input type="checkbox" checked={paidClassificationConfirmed} disabled={loading || extracting} onChange={(event) => setPaidConfirmationQuery(event.target.checked ? query : null)} /> Подтверждаю один внешний платный запрос для этой заявки</label>
+              </div>}
+            </div>
             <label className="form-label" htmlFor="request-text">Описание потребности <span className="required-mark">*</span></label>
-            <textarea id="request-text" className="request-textarea" value={query} onChange={(event) => { setQuery(event.target.value); setSearchSnapshot(null); setSearchError(null); setExtraction(null); setExtractionDraft([]); setSelectionDraft({ category: null, equipmentType: null, applyCategory: false, applyType: false, replaceCategory: false, replaceType: false, replaceRequirements: false }); setExtractionMessage(null); setExtractionError(null); }} placeholder="Например: насос для подачи чистой воды в систему водоснабжения…" maxLength={4000} required rows={4} disabled={loading || extracting} />
+            <textarea id="request-text" className="request-textarea" value={query} onChange={(event) => changeQuery(event.target.value)} placeholder="Например: насос для подачи чистой воды в систему водоснабжения…" maxLength={4000} required rows={4} disabled={loading || extracting} />
             <div className="field-meta"><span>Текст используется для поиска по смыслу</span><span>{query.length}/4000</span></div>
             <button className="secondary-button extract-button" type="button" onClick={recognizeRequirements} disabled={loading || extracting || !query.trim()}>{extracting ? "Распознаём…" : "Распознать параметры"}</button>
             {extractionError && <div className="extraction-error" role="alert"><strong>{extractionError.title}</strong><span>{extractionError.description}</span></div>}
@@ -494,9 +688,10 @@ export function SearchWorkspace() {
                   {selectionDraft.equipmentType && !extraction.equipment_type_unambiguous && <small>Тип распознан неоднозначно — проверьте выбор.</small>}
                 </div>
               </div>
-              {selectionDraft.applyCategory && categoryManuallySelected && selectionDraft.category !== category && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceCategory} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceCategory: event.target.checked }))} /><span>Подтверждаю замену вручную выбранной категории «{equipmentCategoryLabels[category]}»</span></label>}
+              {selectionDraft.applyCategory && categoryManuallySelected && selectionDraft.category !== category && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceCategory} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceCategory: event.target.checked }))} /><span>{category ? `Подтверждаю замену вручную выбранной категории «${equipmentCategoryLabels[category]}»` : "Подтверждаю ограничение поиска предложенной категорией"}</span></label>}
+              {categoryChangeRequested && proposedCategory !== null && <div className="extraction-warning">Анализатор предлагает категорию «{equipmentCategoryLabels[proposedCategory]}». Она станет фильтром только после подтверждения и нажатия кнопки применения.</div>}
               {categoryRequirementsNeedConfirmation && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceRequirements} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceRequirements: event.target.checked }))} /><span>Подтверждаю очистку параметров текущей категории при смене категории</span></label>}
-              {typeNeedsManualConfirmation && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceType} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceType: event.target.checked }))} /><span>Подтверждаю замену вручную выбранного типа «{equipmentTypeLabel(equipmentType, categories[category].types)}»</span></label>}
+              {typeNeedsManualConfirmation && category && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceType} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceType: event.target.checked }))} /><span>Подтверждаю замену вручную выбранного типа «{equipmentTypeLabel(equipmentType, categories[category].types)}»</span></label>}
               {sensorRangeNeedsConfirmation && !categoryRequirementsNeedConfirmation && <label className="replace-manual extraction-confirmation"><input type="checkbox" checked={selectionDraft.replaceRequirements} onChange={(event) => setSelectionDraft((current) => ({ ...current, replaceRequirements: event.target.checked }))} /><span>Подтверждаю очистку диапазона датчика, заданного в единицах прежнего типа</span></label>}
               {extraction.category && extraction.category !== (selectionDraft.applyCategory ? selectionDraft.category : category) && <div className="extraction-warning">Технические поля из заявки относятся к категории «{equipmentCategoryLabels[extraction.category] ?? extraction.category}». Выберите и подтвердите эту категорию, чтобы применить их.</div>}
               {selectionDraft.equipmentType && extraction.equipment_type && selectionDraft.equipmentType !== extraction.equipment_type && <div className="extraction-warning">Тип изменён вручную на «{proposedTypeOptions.find((type) => type.value === selectionDraft.equipmentType)?.label ?? selectionDraft.equipmentType}». Технические поля будут применены только если соответствуют выбранному типу.</div>}
@@ -524,8 +719,21 @@ export function SearchWorkspace() {
             </section>}
 
             <div className="form-grid form-grid-two category-grid">
-              <div><label className="form-label" htmlFor="category">Категория</label><select id="category" className="form-select" value={category} onChange={(event) => changeCategory(event.target.value as EquipmentCategory)} disabled={loading}>{Object.entries(categories).map(([key]) => <option value={key} key={key}>{equipmentCategoryLabels[key as EquipmentCategory]}</option>)}</select></div>
-              <div><label className="form-label" htmlFor="equipment-type">Тип оборудования</label><select id="equipment-type" className="form-select" value={equipmentType} onChange={(event) => changeEquipmentType(event.target.value)} disabled={loading}><option value="">Любой тип</option>{categoryDefinition.types.map((type) => <option value={type.value} key={type.value}>{type.label}</option>)}</select></div>
+              <div>
+                <label className="form-label" htmlFor="category">Категория</label>
+                <select id="category" className="form-select" value={category ?? ""} onChange={(event) => changeCategory(event.target.value ? event.target.value as EquipmentCategory : null)} disabled={loading}>
+                  <option value="">{NO_CATEGORY_OPTION_LABEL}</option>
+                  {Object.entries(categories).map(([key]) => <option value={key} key={key}>{equipmentCategoryLabels[key as EquipmentCategory]}</option>)}
+                </select>
+                <small className="category-filter-status" role="status">{categoryFilterStatus(category, categoryOrigin, equipmentCategoryLabels)}</small>
+              </div>
+              <div>
+                <label className="form-label" htmlFor="equipment-type">Тип оборудования</label>
+                <select id="equipment-type" className="form-select" value={equipmentType} onChange={(event) => changeEquipmentType(event.target.value)} disabled={loading || category === null}>
+                  <option value="">{category ? "Любой тип" : "Сначала выберите категорию"}</option>
+                  {categoryDefinition.types.map((type) => <option value={type.value} key={type.value}>{type.label}</option>)}
+                </select>
+              </div>
             </div>
 
             <div className="requirements-heading"><div><h3>Обязательные параметры</h3><p>Заполненные условия проверяются до ранжирования.</p></div><span className="field-count">{Object.keys(requirements).length} задано</span></div>
@@ -545,8 +753,12 @@ export function SearchWorkspace() {
 
             <div className="search-mode-row"><div><span className="form-label mode-title">Метод ранжирования</span><p>{exact ? "Точная сортировка всех допустимых кандидатов" : "Быстрый векторный поиск HNSW"}</p></div><div className="mode-switch" role="group" aria-label="Метод ранжирования"><button type="button" className={!exact ? "mode-option selected" : "mode-option"} onClick={() => setSearchMode(false)} disabled={loading} aria-pressed={!exact}>HNSW</button><button type="button" className={exact ? "mode-option selected" : "mode-option"} onClick={() => setSearchMode(true)} disabled={loading} aria-pressed={exact}>Точный</button></div></div>
 
-            <button className="primary-button search-button" type="submit" disabled={loading || extracting || !query.trim()}><SearchIcon />{loading ? "Выполняется поиск…" : "Найти оборудование"}<span className="button-arrow">→</span></button>
+            <div className="search-actions">
+              <button className="primary-button search-button" type="submit" disabled={loading || extracting || !query.trim()}><SearchIcon />{loading ? "Выполняется поиск…" : "Найти оборудование"}<span className="button-arrow">→</span></button>
+              <button className="secondary-button reset-button" type="button" onClick={resetSearch} aria-label="Сбросить поисковую форму"><ResetIcon /><span>Сбросить</span></button>
+            </div>
             <p className="submit-footnote">Поиск отправляется в FastAPI только после нажатия кнопки.</p>
+            {extraction?.classification && <ClassificationSummary analysis={extraction.classification} />}
           </form>
         </section>
 
@@ -555,11 +767,14 @@ export function SearchWorkspace() {
           {searchError && <div className="api-error-card" role="alert"><span className="error-icon">!</span><div><h2>{searchError.title}</h2><p>{searchError.description}</p></div></div>}
           {!loading && !searchError && !result && <div className="panel results-placeholder intro-placeholder"><div className="placeholder-illustration"><span className="placeholder-ring ring-one"/><span className="placeholder-ring ring-two"/><span className="placeholder-center"><SearchIcon /></span><span className="placeholder-node node-one"/><span className="placeholder-node node-two"/><span className="placeholder-node node-three"/></div><div className="placeholder-kicker">ГОТОВ К ПОИСКУ</div><h2>Результаты появятся здесь</h2><p>Укажите потребность и обязательные характеристики. Несовместимые позиции будут отфильтрованы на стороне backend.</p><div className="placeholder-footer"><span><span className="tiny-dot blue"/> Техническая фильтрация</span><span><span className="tiny-dot green"/> Ранжирование по сходству</span></div></div>}
           {!loading && result && <>
-            <div className="results-header"><div><div className="eyebrow"><span className="eyebrow-line"/> РЕЗУЛЬТАТ ПОИСКА</div><h2>Подходящие позиции</h2><p>{Object.keys(requirements).length ? `${result.count} подтверждённых в выдаче · ${result.embedded_eligible_count} допустимых с embeddings` : `${result.count} позиций · обязательные параметры не заданы, совместимость не оценивалась`}</p></div><span className="result-limit-pill">Top-{result.top_k} · {exact ? "Exact" : "HNSW"}</span></div>
-            {result.items.length === 0 && <div className="panel empty-results"><div className="empty-icon">⌕</div><h3>{Object.keys(requirements).length ? "Подтверждённых совпадений нет" : "Совпадений не найдено"}</h3><p>{Object.keys(requirements).length ? result.eligible_count === 0 ? "Ни одна позиция не прошла все заданные обязательные параметры." : `Технически допустимых позиций: ${result.eligible_count}, но с embeddings текущей модели доступно ${result.embedded_eligible_count}.` : "Для текущего запроса и выбранной категории позиции с embeddings не найдены."}</p></div>}
+            <div className="results-header"><div><div className="eyebrow"><span className="eyebrow-line"/> РЕЗУЛЬТАТ ПОИСКА</div><h2>{result.functional_intent ? "Функционально подтверждённые позиции" : "Подходящие позиции"}</h2><p>{Object.keys(requirements).length ? `${result.count} подтверждённых по параметрам · ${result.embedded_eligible_count} допустимых с embeddings` : `${result.count} позиций · технические ограничения не заданы`}</p></div><span className="result-limit-pill">Top-{result.top_k} · {exact ? "Exact" : "HNSW"}</span></div>
+            {result.functional_intent && <div className="functional-intent-note" role="status"><strong>Функция по тексту:</strong> {result.functional_intent.label}. Предложена категория «{equipmentCategoryLabels[result.functional_intent.category] ?? result.functional_intent.category}»; фильтр категории не применялся, поиск проверил все категории.</div>}
+            {result.items.length === 0 && <div className="panel empty-results"><div className="empty-icon">⌕</div><h3>{result.functional_intent ? "Подтверждённых функциональных совпадений нет" : Object.keys(requirements).length ? "Подтверждённых совпадений нет" : "Совпадений не найдено"}</h3><p>{result.functional_intent ? "Проверьте варианты из раздела «Требует инженерной проверки» либо уточните обязательные характеристики." : Object.keys(requirements).length ? result.eligible_count === 0 ? "Ни одна позиция не прошла все заданные обязательные параметры." : `Технически допустимых позиций: ${result.eligible_count}, но с embeddings текущей модели доступно ${result.embedded_eligible_count}.` : "Для текущего запроса и выбранной категории позиции с embeddings не найдены."}</p></div>}
             {result.items.length > 0 && <div className="results-list">{result.items.map((item) => <SearchResultCard item={item} key={item.equipment.id}/>)}</div>}
+            {reviewItems.length > 0 && <section className="unknown-section"><div className="unknown-heading"><div><span className="unknown-kicker">ТРЕБУЕТ ПРОВЕРКИ</span><h3>Функциональные данные каталога неполны</h3><p>Эти позиции нельзя считать подтверждённо подходящими.</p></div><span className="unknown-count">{reviewItems.length}</span></div><div className="results-list">{reviewItems.map((item) => <SearchResultCard item={item} key={item.equipment.id}/>)}</div></section>}
             {result.unknown_items.length > 0 && <section className="unknown-section"><div className="unknown-heading"><div><span className="unknown-kicker">ТРЕБУЕТ ПРОВЕРКИ</span><h3>Неизвестные обязательные параметры</h3><p>Эти позиции не считаются подтверждённо совместимыми.</p></div><span className="unknown-count">{result.unknown_items.length}</span></div><div className="results-list">{result.unknown_items.map((item) => <SearchResultCard item={item} key={item.equipment.id}/>)}</div></section>}
-            <div className="result-method-note"><span className="note-mark">i</span><span>Backend ранжирует только позиции, прошедшие SQL-фильтры. Несовместимые товары и причины их исключения API не возвращает. В режиме HNSW фактический индекс выбирает планировщик PostgreSQL; API не передаёт EXPLAIN-план.</span></div>
+            {excludedItems.length > 0 && <section className="unknown-section"><div className="unknown-heading"><div><span className="unknown-kicker">ИСКЛЮЧЕНО ПО ФУНКЦИИ</span><h3>Противоречит назначению</h3><p>Показано {excludedItems.length} из {result.excluded_count ?? excludedItems.length} ближайших исключённых позиций с причиной.</p></div><span className="unknown-count">{result.excluded_count ?? excludedItems.length}</span></div><div className="results-list">{excludedItems.map((item) => <SearchResultCard item={item} key={item.equipment.id}/>)}</div></section>}
+            <div className="result-method-note"><span className="note-mark">i</span><span>Similarity отражает только семантическую близость. Функциональные и обязательные технические проверки показаны отдельно. Для HNSW используется тот же вектор, что и для Exact; реальные списки могут отличаться из-за приближённого обхода индекса.</span></div>
           </>}
         </section>
       </div>

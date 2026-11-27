@@ -6,6 +6,20 @@ export type CompatibilityPresentation = {
   cardClass: "" | "result-card-unknown";
 };
 
+export type FunctionalPresentation = {
+  label: string;
+  className: "functional-confirmed" | "functional-review" | "functional-incompatible" | "functional-unassessed";
+};
+
+export function functionalPresentation(
+  status: NonNullable<MatchItem["functional_status"]> = "not_assessed",
+): FunctionalPresentation {
+  if (status === "confirmed") return { label: "Функция подтверждена полями каталога", className: "functional-confirmed" };
+  if (status === "review") return { label: "Требует инженерной проверки", className: "functional-review" };
+  if (status === "incompatible") return { label: "Функциональное противоречие", className: "functional-incompatible" };
+  return { label: "Функция отдельно не проверена", className: "functional-unassessed" };
+}
+
 export function compatibilityPresentation(
   status: MatchItem["compatibility_status"],
 ): CompatibilityPresentation {

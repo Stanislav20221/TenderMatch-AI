@@ -12,6 +12,23 @@ class EquipmentCategory(StrEnum):
     CONTROL_CABINET = "control_cabinet"
 
 
+# Equipment types are currently represented as strings in the catalog. Keep the
+# accepted values in one place so API classifiers and catalog generation agree.
+EQUIPMENT_TYPES_BY_CATEGORY: dict[EquipmentCategory, tuple[str, ...]] = {
+    EquipmentCategory.PUMP: ("centrifugal", "submersible", "drainage", "booster"),
+    EquipmentCategory.VALVE: ("gate", "ball", "butterfly", "check"),
+    EquipmentCategory.FLOW_METER: ("electromagnetic", "ultrasonic", "vortex", "turbine"),
+    EquipmentCategory.SENSOR: ("pressure", "level", "temperature", "moisture"),
+    EquipmentCategory.CONTROL_CABINET: (
+        "pump_control", "booster_control", "lift_station", "telemetry"
+    ),
+}
+
+
+def equipment_type_is_valid(category: EquipmentCategory, equipment_type: str | None) -> bool:
+    return equipment_type is None or equipment_type in EQUIPMENT_TYPES_BY_CATEGORY[category]
+
+
 class TypedSpecification(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

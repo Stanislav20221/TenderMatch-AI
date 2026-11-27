@@ -2,6 +2,8 @@ import json
 from collections.abc import Mapping
 from typing import Any
 
+from app.services.functional_search import functional_embedding_hint
+
 
 def _get(item: Any, name: str) -> Any:
     if isinstance(item, Mapping):
@@ -52,4 +54,7 @@ def tender_embedding_text(request: Any) -> str:
             value = f"{requirement.operator} {value}"
         unit = f" {requirement.unit}" if requirement.unit else ""
         lines.append(f"Требование {name}: {value}{unit}")
+    intent_hint = functional_embedding_hint(request.query)
+    if intent_hint is not None and request.category is None:
+        lines.append(intent_hint)
     return "\n".join(lines)

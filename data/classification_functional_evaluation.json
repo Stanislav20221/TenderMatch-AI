@@ -1,0 +1,122 @@
+[
+  {
+    "id": "FX-001",
+    "case_kind": "functional",
+    "text": "Нужно перемещать воду из накопительной ёмкости в распределительный трубопровод.",
+    "gold_category": "pump",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-002",
+    "case_kind": "functional",
+    "text": "Требуется определить объём жидкости, проходящий через линию за единицу времени.",
+    "gold_category": "flow_meter",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-003",
+    "case_kind": "functional",
+    "text": "Нужно прекращать подачу воды в технологический трубопровод по команде оператора.",
+    "gold_category": "valve",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-004",
+    "case_kind": "functional",
+    "text": "Требуется измерять давление в гидравлической линии и передавать его значение в систему контроля.",
+    "gold_category": "sensor",
+    "gold_type": "pressure",
+    "needs_review": false
+  },
+  {
+    "id": "FX-005",
+    "case_kind": "functional",
+    "text": "Нужно разместить аппаратуру автоматического пуска нескольких насосов и защиты их электродвигателей в общем электротехническом корпусе.",
+    "gold_category": "control_cabinet",
+    "gold_type": "pump_control",
+    "needs_review": false
+  },
+  {
+    "id": "FX-006",
+    "case_kind": "explicit_type",
+    "text": "Поставить погружной насос для подачи чистой воды из резервуара.",
+    "gold_category": "pump",
+    "gold_type": "submersible",
+    "needs_review": false
+  },
+  {
+    "id": "FX-007",
+    "case_kind": "explicit_type",
+    "text": "На линии установить шаровой кран с ручным приводом.",
+    "gold_category": "valve",
+    "gold_type": "ball",
+    "needs_review": false
+  },
+  {
+    "id": "FX-008",
+    "case_kind": "explicit_type",
+    "text": "Для коммерческого учёта установить электромагнитный расходомер воды.",
+    "gold_category": "flow_meter",
+    "gold_type": "electromagnetic",
+    "needs_review": false
+  },
+  {
+    "id": "FX-009",
+    "case_kind": "explicit_type",
+    "text": "Нужен датчик температуры теплоносителя с передачей показаний в контроллер.",
+    "gold_category": "sensor",
+    "gold_type": "temperature",
+    "needs_review": false
+  },
+  {
+    "id": "FX-010",
+    "case_kind": "explicit_type",
+    "text": "Шкаф управления насосом должен обеспечивать пуск и отключение агрегата.",
+    "gold_category": "control_cabinet",
+    "gold_type": "pump_control",
+    "needs_review": false
+  },
+  {
+    "id": "FX-011",
+    "case_kind": "ambiguous",
+    "text": "Нужно откачивать воду из колодца; способ установки и конструкция агрегата не определены.",
+    "gold_category": "pump",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-012",
+    "case_kind": "ambiguous",
+    "text": "Требуется изолировать участок трубопровода, конкретная конструкция арматуры не задана.",
+    "gold_category": "valve",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-013",
+    "case_kind": "ambiguous",
+    "text": "Нужен расходомер для жидкости; принцип измерения и конструктивное исполнение не указаны.",
+    "gold_category": "flow_meter",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-014",
+    "case_kind": "ambiguous",
+    "text": "Требуется датчик технологического параметра, но измеряемая величина пока не выбрана.",
+    "gold_category": "sensor",
+    "gold_type": null,
+    "needs_review": true
+  },
+  {
+    "id": "FX-015",
+    "case_kind": "ambiguous",
+    "text": "На водопроводе рассматривают перекачку, измерение расхода или перекрытие потока; функция закупки ещё не выбрана.",
+    "gold_category": null,
+    "gold_type": null,
+    "needs_review": true
+  }
+]

@@ -8,7 +8,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.schemas.equipment import EquipmentSeed
-from app.schemas.specifications import EquipmentCategory
+from app.schemas.specifications import EquipmentCategory, EQUIPMENT_TYPES_BY_CATEGORY
 
 CATALOG_SIZE_PER_CATEGORY = 16
 DEFAULT_SEED = 2025
@@ -21,12 +21,16 @@ def _typed(value: Any, kind: str, unit: str | None) -> dict[str, Any]:
 def generate_catalog(seed: int = DEFAULT_SEED) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     generated: list[dict[str, Any]] = []
+    category_prefixes = {
+        EquipmentCategory.PUMP: "PMP",
+        EquipmentCategory.VALVE: "VLV",
+        EquipmentCategory.FLOW_METER: "FLM",
+        EquipmentCategory.SENSOR: "SNS",
+        EquipmentCategory.CONTROL_CABINET: "CAB",
+    }
     category_data = [
-        (EquipmentCategory.PUMP, "PMP", ["centrifugal", "submersible", "drainage", "booster"]),
-        (EquipmentCategory.VALVE, "VLV", ["gate", "ball", "butterfly", "check"]),
-        (EquipmentCategory.FLOW_METER, "FLM", ["electromagnetic", "ultrasonic", "vortex", "turbine"]),
-        (EquipmentCategory.SENSOR, "SNS", ["pressure", "level", "temperature", "moisture"]),
-        (EquipmentCategory.CONTROL_CABINET, "CAB", ["pump_control", "booster_control", "lift_station", "telemetry"]),
+        (category, category_prefixes[category], list(types))
+        for category, types in EQUIPMENT_TYPES_BY_CATEGORY.items()
     ]
     for category, prefix, types in category_data:
         for index in range(1, CATALOG_SIZE_PER_CATEGORY + 1):

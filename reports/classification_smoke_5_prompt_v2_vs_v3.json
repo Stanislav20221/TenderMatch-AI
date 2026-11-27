@@ -1,0 +1,410 @@
+{
+  "status": "compared",
+  "mode": "llm",
+  "query_count": 5,
+  "baseline": {
+    "model": "gpt-6-luna",
+    "prompt_version": "equipment-classification-v2",
+    "metrics": {
+      "category": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "macro_f1": 1.0,
+        "abstention_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "pump"
+          ],
+          "rows": {
+            "pump": {
+              "pump": 5
+            }
+          }
+        },
+        "per_class": {
+          "pump": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        }
+      },
+      "equipment_type": {
+        "accuracy": 0.8,
+        "precision_macro": 0.7,
+        "recall_macro": 0.8,
+        "macro_f1": 0.733333,
+        "abstention_rate": 0.4,
+        "confusion_matrix": {
+          "labels": [
+            "__unknown__",
+            "pump:booster",
+            "pump:centrifugal",
+            "pump:drainage",
+            "pump:submersible"
+          ],
+          "rows": {
+            "__unknown__": {
+              "__unknown__": 1,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:booster": {
+              "__unknown__": 0,
+              "pump:booster": 1,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:centrifugal": {
+              "__unknown__": 0,
+              "pump:booster": 0,
+              "pump:centrifugal": 1,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:drainage": {
+              "__unknown__": 0,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 1,
+              "pump:submersible": 0
+            },
+            "pump:submersible": {
+              "__unknown__": 1,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            }
+          }
+        },
+        "per_class": {
+          "__unknown__": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "support": 1
+          },
+          "pump:booster": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:centrifugal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:drainage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:submersible": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          }
+        }
+      },
+      "needs_review": {
+        "accuracy": 0.8,
+        "precision_macro": 0.75,
+        "recall_macro": 0.875,
+        "macro_f1": 0.761905,
+        "abstention_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "false",
+            "true"
+          ],
+          "rows": {
+            "false": {
+              "false": 3,
+              "true": 1
+            },
+            "true": {
+              "false": 0,
+              "true": 1
+            }
+          }
+        },
+        "per_class": {
+          "false": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.857143,
+            "support": 4
+          },
+          "true": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667,
+            "support": 1
+          }
+        }
+      },
+      "needs_review_fraction": 0.4,
+      "query_count": 5
+    }
+  },
+  "candidate": {
+    "model": "gpt-6-luna",
+    "prompt_version": "equipment-classification-v3",
+    "metrics": {
+      "category": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "macro_f1": 1.0,
+        "abstention_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "pump"
+          ],
+          "rows": {
+            "pump": {
+              "pump": 5
+            }
+          }
+        },
+        "per_class": {
+          "pump": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 5
+          }
+        }
+      },
+      "equipment_type": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "macro_f1": 1.0,
+        "abstention_rate": 0.2,
+        "confusion_matrix": {
+          "labels": [
+            "__unknown__",
+            "pump:booster",
+            "pump:centrifugal",
+            "pump:drainage",
+            "pump:submersible"
+          ],
+          "rows": {
+            "__unknown__": {
+              "__unknown__": 1,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:booster": {
+              "__unknown__": 0,
+              "pump:booster": 1,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:centrifugal": {
+              "__unknown__": 0,
+              "pump:booster": 0,
+              "pump:centrifugal": 1,
+              "pump:drainage": 0,
+              "pump:submersible": 0
+            },
+            "pump:drainage": {
+              "__unknown__": 0,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 1,
+              "pump:submersible": 0
+            },
+            "pump:submersible": {
+              "__unknown__": 0,
+              "pump:booster": 0,
+              "pump:centrifugal": 0,
+              "pump:drainage": 0,
+              "pump:submersible": 1
+            }
+          }
+        },
+        "per_class": {
+          "__unknown__": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:booster": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:centrifugal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:drainage": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          },
+          "pump:submersible": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        }
+      },
+      "needs_review": {
+        "accuracy": 1.0,
+        "precision_macro": 1.0,
+        "recall_macro": 1.0,
+        "macro_f1": 1.0,
+        "abstention_rate": 0.0,
+        "confusion_matrix": {
+          "labels": [
+            "false",
+            "true"
+          ],
+          "rows": {
+            "false": {
+              "false": 4,
+              "true": 0
+            },
+            "true": {
+              "false": 0,
+              "true": 1
+            }
+          }
+        },
+        "per_class": {
+          "false": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 4
+          },
+          "true": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 1
+          }
+        }
+      },
+      "needs_review_fraction": 0.2,
+      "query_count": 5
+    }
+  },
+  "changed_prediction_count": 1,
+  "newly_correct_count": 1,
+  "newly_incorrect_count": 0,
+  "per_case": [
+    {
+      "id": "CL-001",
+      "gold_category": "pump",
+      "gold_type": "centrifugal",
+      "baseline": {
+        "category": "pump",
+        "equipment_type": "centrifugal",
+        "needs_review": false
+      },
+      "candidate": {
+        "category": "pump",
+        "equipment_type": "centrifugal",
+        "needs_review": false
+      },
+      "changed": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "id": "CL-002",
+      "gold_category": "pump",
+      "gold_type": "submersible",
+      "baseline": {
+        "category": "pump",
+        "equipment_type": null,
+        "needs_review": true
+      },
+      "candidate": {
+        "category": "pump",
+        "equipment_type": "submersible",
+        "needs_review": false
+      },
+      "changed": true,
+      "baseline_correct": false,
+      "candidate_correct": true
+    },
+    {
+      "id": "CL-003",
+      "gold_category": "pump",
+      "gold_type": null,
+      "baseline": {
+        "category": "pump",
+        "equipment_type": null,
+        "needs_review": true
+      },
+      "candidate": {
+        "category": "pump",
+        "equipment_type": null,
+        "needs_review": true
+      },
+      "changed": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "id": "CL-004",
+      "gold_category": "pump",
+      "gold_type": "drainage",
+      "baseline": {
+        "category": "pump",
+        "equipment_type": "drainage",
+        "needs_review": false
+      },
+      "candidate": {
+        "category": "pump",
+        "equipment_type": "drainage",
+        "needs_review": false
+      },
+      "changed": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    },
+    {
+      "id": "CL-005",
+      "gold_category": "pump",
+      "gold_type": "booster",
+      "baseline": {
+        "category": "pump",
+        "equipment_type": "booster",
+        "needs_review": false
+      },
+      "candidate": {
+        "category": "pump",
+        "equipment_type": "booster",
+        "needs_review": false
+      },
+      "changed": false,
+      "baseline_correct": true,
+      "candidate_correct": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "query_id": "FSEARCH-A",
+    "source": "user_provided",
+    "query": "Необходимо автоматически перекрывать и открывать подачу воды в трубопроводе по сигналу системы управления. Оборудование должно обеспечивать герметичное закрытие прохода.",
+    "expected_intent": "externally_controlled_valve",
+    "expected_category": "valve",
+    "reported_leader_model_names": ["TM-VLV-MODEL-012", "TM-VLV-MODEL-016"],
+    "expected_fully_confirmed_skus": [],
+    "expected_review_skus": ["TM-VLV-001", "TM-VLV-002", "TM-VLV-003", "TM-VLV-005", "TM-VLV-006", "TM-VLV-007", "TM-VLV-009", "TM-VLV-010", "TM-VLV-011", "TM-VLV-013", "TM-VLV-014", "TM-VLV-015"],
+    "expected_incompatible_skus": ["TM-VLV-004", "TM-VLV-008", "TM-VLV-012", "TM-VLV-016"],
+    "gold_basis": "User-provided requirement; existing schema has no actuator or tight-shutoff field. Check valves are contradictory to external actuation."
+  },
+  {
+    "query_id": "FSEARCH-B",
+    "source": "user_provided",
+    "query": "Необходимо непрерывно контролировать давление воды в трубопроводе и передавать измеренное значение в систему автоматизации для отображения и регистрации.",
+    "expected_intent": "pressure_measurement",
+    "expected_category": "sensor",
+    "expected_fully_confirmed_skus": ["TM-SNS-013"],
+    "expected_review_skus": [],
+    "expected_incompatible_skus": ["TM-SNS-001", "TM-SNS-002", "TM-SNS-003", "TM-SNS-004", "TM-SNS-005", "TM-SNS-006", "TM-SNS-007", "TM-SNS-008", "TM-SNS-009", "TM-SNS-010", "TM-SNS-011", "TM-SNS-012", "TM-SNS-014", "TM-SNS-015", "TM-SNS-016"],
+    "gold_basis": "Derived from measured_parameter=pressure and output_signal; dry contact does not carry a continuous measured value."
+  },
+  {
+    "query_id": "FSEARCH-C",
+    "source": "user_provided",
+    "query": "Необходимо обеспечить автоматическое включение и отключение нескольких насосных агрегатов, защиту электродвигателей от перегрузки, контроль аварийных состояний и передачу сигналов в систему диспетчеризации.",
+    "expected_intent": "automatic_pump_control",
+    "expected_category": "control_cabinet",
+    "expected_fully_confirmed_skus": [],
+    "expected_review_skus": ["TM-CAB-001", "TM-CAB-007", "TM-CAB-009", "TM-CAB-013", "TM-CAB-015"],
+    "expected_incompatible_skus": ["TM-CAB-002", "TM-CAB-003", "TM-CAB-004", "TM-CAB-005", "TM-CAB-006", "TM-CAB-008", "TM-CAB-010", "TM-CAB-011", "TM-CAB-012", "TM-CAB-014", "TM-CAB-016"],
+    "gold_basis": "Derived from pump-control type, automatic mode and motor_count. Overload, alarm and dispatch capabilities have no catalog fields, so no SKU is fully confirmed."
+  },
+  {
+    "query_id": "FSEARCH-D",
+    "source": "supplemental_regression",
+    "query": "Переместить чистую воду из накопительной ёмкости в подающий трубопровод с заданной производительностью.",
+    "expected_intent": "liquid_transfer",
+    "expected_category": "pump",
+    "expected_fully_confirmed_skus": ["TM-PMP-002", "TM-PMP-005", "TM-PMP-007", "TM-PMP-009", "TM-PMP-010", "TM-PMP-012", "TM-PMP-013", "TM-PMP-014"],
+    "expected_review_skus": [],
+    "expected_incompatible_skus": ["TM-PMP-001", "TM-PMP-003", "TM-PMP-004", "TM-PMP-006", "TM-PMP-008", "TM-PMP-011", "TM-PMP-015", "TM-PMP-016"],
+    "gold_basis": "Supplemental case; clean-water records are separated from wastewater and process water. This does not certify the requested Q-H duty point."
+  },
+  {
+    "query_id": "FSEARCH-E",
+    "source": "supplemental_regression",
+    "query": "Определять объём жидкости, проходящей через трубопровод за единицу времени, и выдавать показание расхода.",
+    "expected_intent": "flow_measurement",
+    "expected_category": "flow_meter",
+    "expected_fully_confirmed_skus": ["TM-FLM-001", "TM-FLM-002", "TM-FLM-003", "TM-FLM-004", "TM-FLM-005", "TM-FLM-006", "TM-FLM-007", "TM-FLM-008", "TM-FLM-009", "TM-FLM-010", "TM-FLM-011", "TM-FLM-012", "TM-FLM-013", "TM-FLM-014", "TM-FLM-015", "TM-FLM-016"],
+    "expected_review_skus": [],
+    "expected_incompatible_skus": [],
+    "gold_basis": "Supplemental case; the typed catalog category and measuring_range identify flow-meter function, without asserting a particular operating range."
+  }
+]

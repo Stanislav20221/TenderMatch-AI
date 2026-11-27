@@ -15,6 +15,11 @@ from app.schemas.matching import (
 from app.services.compatibility import classify_compatibility
 from app.services.embedding_provider import EMBEDDING_MODEL_NAME
 from app.services.exact_search import exact_search_without_vector_index
+from app.services.functional_search import (
+    FunctionalIntent,
+    assess_functional_compatibility,
+    intent_for_request,
+)
 
 
 def _requirement_expressions(name: str, requirement: SpecificationRequirement):
@@ -140,6 +145,11 @@ def _filtered_hnsw_scan(session: Session) -> Iterator[None]:
     yield
 
 
+def _candidate_request(request: TenderMatchRequest, candidate_count: int) -> TenderMatchRequest:
+    """Retrieve the whole hard-filtered pool before functional post-checks/reranking."""
+    return request.model_copy(update={"top_k": max(1, candidate_count)})
+
+
 def _to_item(equipment, distance_value: float, request: TenderMatchRequest, status: str) -> MatchItem | None:
     evaluation = classify_compatibility(equipment.specifications, request.requirements)
     if request.requirements:
@@ -179,6 +189,7 @@ def search_equipment(
     base_filters = _base_filters(request)
     confirmed_filters = _requirement_filters(request.requirements, "confirmed")
     unknown_filters = _requirement_filters(request.requirements, "unknown")
+    intent: FunctionalIntent | None = intent_for_request(request)
 
     eligible_count = session.scalar(
         select(func.count()).select_from(Equipment).where(*base_filters, *confirmed_filters)
@@ -196,9 +207,33 @@ def search_equipment(
             Equipment.embedding_model == EMBEDDING_MODEL_NAME,
         )
     ) or 0
+    embedded_unknown_count = 0
+    if intent is not None:
+        embedded_unknown_count = session.scalar(
+            select(func.count())
+            .select_from(Equipment)
+            .where(
+                *base_filters,
+                *unknown_filters,
+                Equipment.embedding.is_not(None),
+                Equipment.embedding_model == EMBEDDING_MODEL_NAME,
+            )
+        ) or 0
 
-    confirmed_statement = build_search_statement(request, query_embedding, "confirmed")
-    unknown_statement = build_search_statement(request, query_embedding, "unknown")
+    # Functional evidence is evaluated after retrieval. Fetch every SQL-eligible
+    # embedded row so a semantically weaker but functionally correct item cannot
+    # be lost outside an arbitrary initial Top-5 candidate window.
+    # Keep the legacy categorized/no-intent path byte-for-byte equivalent in
+    # candidate depth. Only a global query that will be functionally assessed
+    # needs the complete pool before post-ranking.
+    confirmed_limit = embedded_eligible_count if intent is not None else request.top_k
+    unknown_limit = embedded_unknown_count if intent is not None else request.top_k
+    confirmed_statement = build_search_statement(
+        _candidate_request(request, confirmed_limit), query_embedding, "confirmed"
+    )
+    unknown_statement = build_search_statement(
+        _candidate_request(request, unknown_limit), query_embedding, "unknown"
+    )
     vector_context = (
         exact_search_without_vector_index(session)
         if request.exact
@@ -208,16 +243,55 @@ def search_equipment(
         confirmed_rows = session.execute(confirmed_statement).all()
         unknown_rows = session.execute(unknown_statement).all() if request.requirements else []
 
-    items = [
-        item
-        for equipment, distance_value in confirmed_rows
-        if (item := _to_item(equipment, distance_value, request, "confirmed")) is not None
-    ]
-    unknown_items = [
-        item
-        for equipment, distance_value in unknown_rows
-        if (item := _to_item(equipment, distance_value, request, "unknown")) is not None
-    ]
+    def make_ranked(rows, technical_status: str):
+        ranked = []
+        for equipment, distance_value in rows:
+            item = _to_item(equipment, distance_value, request, technical_status)
+            if item is None:
+                continue
+            assessment = assess_functional_compatibility(equipment, intent)
+            item = item.model_copy(update={
+                "functional_status": assessment.status,
+                "functional_checks": list(assessment.checks),
+            })
+            ranked.append((item, float(distance_value)))
+        return ranked
+
+    confirmed_ranked = make_ranked(confirmed_rows, "confirmed")
+    unknown_ranked = make_ranked(unknown_rows, "unknown")
+    if intent is None:
+        items = [item for item, _ in confirmed_ranked[:request.top_k]]
+        unknown_items = [item for item, _ in unknown_ranked[:request.top_k]]
+        review_items = []
+        excluded_items = []
+        excluded_count = 0
+    else:
+        def score_order(entry):
+            item, distance_value = entry
+            return (distance_value, item.equipment.sku)
+
+        confirmed_ranked.sort(key=score_order)
+        unknown_ranked.sort(key=score_order)
+        functionally_incompatible = [
+            entry for entry in (*confirmed_ranked, *unknown_ranked)
+            if entry[0].functional_status == "incompatible"
+        ]
+        functionally_incompatible.sort(key=score_order)
+        items = [
+            item for item, _ in confirmed_ranked
+            if item.functional_status == "confirmed"
+        ][:request.top_k]
+        review_items = [
+            item for item, _ in confirmed_ranked
+            if item.functional_status == "review"
+        ][:request.top_k]
+        unknown_items = [
+            item for item, _ in unknown_ranked
+            if item.functional_status != "incompatible"
+        ][:request.top_k]
+        excluded_items = [item for item, _ in functionally_incompatible[:request.top_k]]
+        excluded_count = len(functionally_incompatible)
+
     return TenderMatchResponse(
         query=request.query,
         embedding_model=EMBEDDING_MODEL_NAME,
@@ -228,4 +302,16 @@ def search_equipment(
         unknown_candidate_count=unknown_count,
         items=items,
         unknown_items=unknown_items,
+        functional_intent=(
+            {
+                "kind": intent.kind,
+                "category": intent.category,
+                "label": intent.label,
+                "applied_as_category_filter": False,
+            }
+            if intent is not None else None
+        ),
+        review_items=review_items,
+        excluded_items=excluded_items,
+        excluded_count=excluded_count,
     )

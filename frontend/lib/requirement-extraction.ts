@@ -3,6 +3,8 @@ import type {
   EquipmentCategory,
   RequirementOperator,
   RequirementsExtractionResponse,
+  ClassificationAnalysisResponse,
+  ClassificationMode,
 } from "./contracts";
 
 export type ExtractionDraftItem = {
@@ -35,7 +37,7 @@ export type ApplyDraftResult = RequirementFormSnapshot & {
 };
 
 export type EquipmentSelectionSnapshot = {
-  category: EquipmentCategory;
+  category: EquipmentCategory | null;
   equipmentType: string;
   categoryManuallySelected: boolean;
   typeManuallySelected: boolean;
@@ -58,6 +60,29 @@ export type EquipmentSelectionResult = EquipmentSelectionSnapshot & {
   skippedFields: string[];
 };
 
+export function manuallySelectEquipmentCategory(
+  current: EquipmentSelectionSnapshot,
+  category: EquipmentCategory | null,
+): EquipmentSelectionSnapshot {
+  if (current.category === category) {
+    return { ...current, categoryManuallySelected: true };
+  }
+  return {
+    ...current,
+    category,
+    equipmentType: "",
+    categoryManuallySelected: true,
+    typeManuallySelected: false,
+  };
+}
+
+export function canApplyExtractedRequirements(
+  extractedCategory: EquipmentCategory | null,
+  selectedCategory: EquipmentCategory | null,
+): boolean {
+  return selectedCategory !== null && extractedCategory === selectedCategory;
+}
+
 export function equipmentTypeLabel(
   equipmentType: string | null,
   options: { value: string; label: string }[],
@@ -70,6 +95,34 @@ export function requestRequirementExtraction(query: string) {
   return apiRequest<RequirementsExtractionResponse>("/api/requirements/extract", {
     method: "POST",
     body: JSON.stringify({ text: query.trim() }),
+  });
+}
+
+export function makeClassificationPayload(
+  query: string,
+  mode: ClassificationMode,
+  explicitlyConfirmedPaidCall: boolean,
+) {
+  const paidMode = mode === "llm" || mode === "hybrid";
+  if (paidMode && !explicitlyConfirmedPaidCall) {
+    throw new Error("Explicit confirmation is required for a paid LLM request.");
+  }
+  return {
+    text: query.trim(),
+    mode,
+    allow_paid_api_call: paidMode && explicitlyConfirmedPaidCall,
+  } as const;
+}
+
+export function requestClassification(
+  query: string,
+  mode: ClassificationMode,
+  explicitlyConfirmedPaidCall: boolean,
+) {
+  const payload = makeClassificationPayload(query, mode, explicitlyConfirmedPaidCall);
+  return apiRequest<ClassificationAnalysisResponse>("/api/classification/analyze", {
+    method: "POST",
+    body: JSON.stringify(payload),
   });
 }
 
@@ -109,7 +162,8 @@ export function applyEquipmentSelection(
   }
 
   if (draft.applyType && draft.equipmentType) {
-    const validForCategory = allowedTypes[proposedCategory]?.includes(draft.equipmentType) ?? false;
+    const validForCategory = proposedCategory !== null
+      && (allowedTypes[proposedCategory]?.includes(draft.equipmentType) ?? false);
     const conflictingManualType = current.typeManuallySelected
       && current.equipmentType !== draft.equipmentType
       && !draft.replaceType;
